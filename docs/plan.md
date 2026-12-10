@@ -2,7 +2,9 @@
 
 2026-12-10. The event is about 2026-12-16: six days, one Bambu A1.
 
-> **Update, same day:** the founder chose the hexapod first, on a ₹10k budget ([hexapod-budget](hexapod-budget.md)): about 4 days, with about 2 days of slack. The quadruped is parked. The two-robot plan below stays for reference. The CAD, the firmware and the laptop software are written on our side while the parts print. Assembly, wiring and tuning are hands-on. How each robot is built: [build](build.md).
+> **Update, same day:** the founder chose the hexapod first, on a ₹10k budget ([hexapod-budget](hexapod-budget.md)): about 4 days, with about 2 days of slack. The quadruped is parked. The two-robot plan below stays for reference.
+
+The CAD, the firmware and the laptop software are written on our side while the parts print. Assembly, wiring and tuning are hands-on. How each robot is built: [build](build.md).
 
 ## Short answer
 

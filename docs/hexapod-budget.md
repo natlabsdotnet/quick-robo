@@ -43,13 +43,31 @@ Assumptions and cuts:
 - **If the ₹10k is for servos alone:** put 20 kg servos on the 6 femurs (DS3218MG, or a generic 20 kg) and MG996R on the other 12 (~₹9-10.7k). That keeps the reel's size and tripod gait.
 
 ## ESP32-S3 notes
-- **Gamepads:** the S3 has no Bluetooth Classic, so PS4, PS5 and Switch Pro pads can't pair. Bluepad32 on the S3 only takes BLE pads (e.g. an Xbox controller on its BLE firmware). **Default: a phone joystick**, a web page served by the S3 over Wi-Fi (WebSocket), at no cost.
+- **Gamepads:** the S3 has no Bluetooth Classic, so PS4, PS5 and Switch Pro pads can't pair. The founder's RC transmitter (below) avoids this; a phone joystick served by the S3 over Wi-Fi stays as a free backup.
 - Servos run through the two PCA9685 boards on I²C at **50 Hz** (safest for MG996R clones).
 - **The face:** GC9A01 on SPI with TFT_eSPI or LovyanGFX. If the S3 board has PSRAM, a full-frame buffer makes the eyes smooth.
 - If the S3 board has a camera (an S3-CAM or XIAO Sense), "What do you see?" costs nothing extra.
 
+## Controller: the founder's FlySky FS-CT6B
+
+A 6-channel 2.4 GHz transmitter (FlySky's first-generation AFHDS). It needs its matching receiver, the **FS-R6B** (usually sold with it; if not on hand, about ₹600-900 extra). Newer AFHDS 2A receivers such as the FS-iA6B don't bind to the CT6B.
+- **Wiring:** the R6B gives 6 ordinary servo-pulse outputs (1000-2000 µs, ~50 Hz), one wire per channel. The ESP32-S3 reads them with MCPWM capture (the S3 has 6 capture channels) or GPIO interrupts. Power the receiver from the 5 V logic rail. **Measure the signal level before connecting:** S3 pins take 3.3 V max. Above that, put a 2.2 kΩ / 3.3 kΩ divider on each line.
+- **Proposed mapping:**
+
+| Channel | Control | Hexapod |
+|---|---|---|
+| CH1 | right stick, left-right | strafe |
+| CH2 | right stick, up-down | forward / back |
+| CH3 | left stick, up-down (throttle: doesn't spring back) | body height (stays where it's left) |
+| CH4 | left stick, left-right | turn |
+| CH5 | SW.A | stand / sit (sit = relax the servos) |
+| CH6 | VR(A) knob | speed, or an emote picker |
+
+- **Assignments** for the switches and knobs on CH5/CH6, and reversing, are set with the CT6B's PC software (T6config) over its USB cable. The CT6B has no screen. With only 6 channels, emotes (wave, raise the front legs, talk) are picked with the knob and fired with a switch, or come from the laptop.
+- **Signal loss:** test it before the event. With the robot on a stand, switch the transmitter off and watch what the receiver outputs. If it holds the last stick positions, the robot would keep walking. In that case the firmware also needs a deliberate "stop" position (sticks centred plus a switch) and the walking speed stays low.
+
 ## Rocky's voice: ₹0
-It runs on the laptop: push-to-talk → faster-whisper → a small local LLM through Ollama with the Rocky prompt → Piper TTS → the laptop's speaker or a Bluetooth speaker you already own. Mood and emote commands go to the S3 over Wi-Fi. Details: [build](build.md#rockys-brain-on-the-laptop).
+It runs on the laptop: push-to-talk (a laptop key, or a spare transmitter switch relayed by the S3) → faster-whisper → a small local LLM through Ollama with the Rocky prompt → Piper TTS → the laptop's speaker or a Bluetooth speaker you already own. Mood and emote commands go to the S3 over Wi-Fi. Details: [build](build.md#rockys-brain-on-the-laptop).
 
 ## Time (hexapod only)
 CAD ~1 day, printing ~25-30 h, assembly and wiring ~1 day, calibration, gait, face and voice ~1-1.5 days: **about 4 days**, which leaves ~2 days of slack in the six-day window.
