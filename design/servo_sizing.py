@@ -117,6 +117,31 @@ def main():
         table(f"HEXAPOD, {label} mass {m} kg (femur reach 10 cm, dyn x1.3)", res, ("coxa", "femur", "tibia"))
         verdict(res, ("coxa", "femur", "tibia"), ("MG996R", "DS3218MG", "SER0066 (FT6325M)", "DS3225MG"))
 
+    mg996r_variants()
+
+
+def mg996r_variants():
+    """What it takes to build each robot on MG996R (founder's question, 2026-12-10).
+
+    Hexapod gaits by the worst single-leg share of body weight: tripod 0.5 (the
+    lone middle leg), ripple ~0.375 (four feet down), wave ~0.3 (five feet down).
+    """
+    mg = stall_at("MG996R")
+    print(f"\nMG996R VARIANTS (ratio = load / MG996R stall {mg:.1f} kc at the rail)")
+    for label, m, coxa, reach, slant in (("hexapod, reel size", 2.2, 0.05, 0.10, 0.05),
+                                         ("hexapod, compact", 1.8, 0.045, 0.07, 0.035)):
+        for gait, share in (("tripod", 0.5), ("ripple", 0.375), ("wave", 0.3)):
+            f = m * G * share
+            loads = {"coxa": 0.3 * f * (coxa + reach), "femur": f * reach, "tibia": f * slant}
+            cells = "  ".join(f"{j} {t * 1.3 / KGCM / mg:.2f}" for j, t in loads.items())
+            print(f"  {label:20s} {m} kg, femur reach {reach * 100:.0f} cm, {gait:6s}: {cells}")
+    for label, m, l1, l2, h in (("quadruped, reel size", 2.0, 0.12, 0.13, 0.18),
+                                ("quadruped, ~70 % mini", 1.3, 0.09, 0.09, 0.13)):
+        res, _ = quadruped(mass=m, l1=l1, l2=l2, h=h, roll_offset=0.045, dyn=1.75)
+        worst = {j: max(r[j] for r in res.values()) / mg for j in ("hip_roll", "hip_pitch", "knee")}
+        print(f"  {label:20s} {m} kg, legs {l1 * 100:.0f}+{l2 * 100:.0f} cm, worst case: "
+              + "  ".join(f"{j} {v:.2f}" for j, v in worst.items()))
+
 
 if __name__ == "__main__":
     main()

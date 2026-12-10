@@ -64,6 +64,32 @@ Hips peak at 7-12 kg·cm (trot, and rolling the body over during a get-up): 0.4-
 
 Coxa 6-9 kg·cm, tibia 7-10 kg·cm. **Target mass ≤ 2.3 kg** (no Raspberry Pi on board: the voice runs on a laptop). A ripple or wave gait (four or five feet down) cuts the femur load for long demos.
 
+## Can it be done with MG996R?
+
+The MG996R gives about 11 kg·cm at 6 V on paper (clones often 8-10), with a 5 µs dead band, about 180° of travel and 50 Hz frames only. It costs about ₹250-400 against about ₹1,200 for a DS3218MG. Ratio = worst joint load / MG996R stall (`mg996r_variants()` in the sizing script):
+
+| Build | Worst ratio | Verdict |
+|---|---|---|
+| Hexapod, reel size (2.2 kg, femur reach 10 cm), tripod | femur 1.30 | No |
+| Hexapod, reel size, ripple (four feet down) | femur 0.98 | No |
+| Hexapod, reel size, wave (five feet down) | femur 0.78 | Barely; runs hot |
+| **Hexapod, compact (1.8 kg, femur reach 7 cm), ripple** | **femur 0.56** | **Yes** |
+| Hexapod, compact, tripod | femur 0.74 | Short bursts only |
+| Quadruped, reel size (2.0 kg, legs 12 + 13 cm) | knee 1.38 (trot), hips 0.80 (get-up) | No |
+| **Quadruped, ~70 % mini (1.3 kg, legs 9 + 9 cm)** | **knee 0.64, hips 0.52** | **Yes** |
+
+- **Hexapod on MG996R: yes, if it's designed for them.** That means:
+  - shorter femurs (feet ~12 cm from the coxa axis instead of 15) and ≤ 1.8 kg. The 18 servos alone weigh 990 g, so no Pi, a small pack and a light shell;
+  - a ripple gait by default, with the tripod only in short bursts and the front legs raised only briefly;
+  - expect jitter and heat, and keep 4-6 spare servos.
+- **The middle way for the hexapod:** DS3225MG on the 6 femurs only, MG996R on the 12 coxa and tibia joints (0.59-0.65 in a tripod at reel size, less with near-vertical tibias). It keeps the reel's size and tripod gait and saves roughly ₹10k. The MG996R joints may still jitter, the reel creator's main complaint.
+- **Quadruped on MG996R: not at the reel's size.** It would barely stand and would cook its knees in a trot. Only a ~70 % mini works (legs 9 + 9 cm, a ~28 cm body, ≤ 1.3 kg). The MG996R's ~180° travel also limits swinging the legs over the body, so its get-up leans on hip roll: slower and less dramatic than the reel.
+- **With any MG996R:**
+  - bench-test every unit (clones vary a lot) and buy ~25 % spares;
+  - run their PCA9685 at 50 Hz;
+  - keep the same 6 V power design (2.5 A stall, about the same as a DS3218);
+  - design the CAD for the servo actually used: the MG996R is 42.9 mm tall against 40.5 mm, so the joint axes move.
+
 ## Power
 
 - **Servo rail: 6.0 V**, from buck converters on a **3S LiPo** (the bucks need 2-3 V of headroom; 2S sags too close to 6 V). The DS32xx limit is 6.8 V; 6.0-6.4 V keeps margin.
