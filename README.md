@@ -6,14 +6,15 @@ Quick robots from NatLabs: small machines on hobby servos, built in days, not mo
 
 | Robot | Reference | Servos | Status |
 |---|---|---|---|
-| **Quadruped**: Spot-style, walks and gets back up after a fall | [reel](https://www.instagram.com/reel/DgaCb0jtQCn/) | 8 × DS3218MG (hips) + 4 × DS3225MG (knees), 270° | Analysed and planned 2026-12-10. CAD next |
-| **Hexapod**: talking "Rocky"-style spider with a round eye screen | [reel](https://www.instagram.com/reel/Dfhx7ztN-jJ/) | 6 × DS3225MG (femurs) + 12 × DS3218MG (coxa, tibia), 270° | Analysed and planned 2026-12-10. CAD next |
+| **Hexapod**: talking "Rocky"-style spider with a round eye screen | [reel](https://www.instagram.com/reel/Dfhx7ztN-jJ/) | 18 × MG996R on a compact build (₹10k budget); full-size option: 6 × DS3225MG + 12 × DS3218MG | **Building first** (2026-12-10): ESP32-S3, printed body. CAD next |
+| **Quadruped**: Spot-style, walks and gets back up after a fall | [reel](https://www.instagram.com/reel/DgaCb0jtQCn/) | 8 × DS3218MG (hips) + 4 × DS3225MG (knees), 270° | Analysed 2026-12-10; parked |
 
 ## Docs
 - [Reel analysis](docs/reel-analysis.md): the two reference robots, frame by frame.
 - [Servos](docs/servos.md): what they use, what we need, torque sizing, power.
 - [Build](docs/build.md): how each robot is built: joints, electronics, firmware, get-up, Rocky's voice, reusable code, risks.
-- [Plan](docs/plan.md): the 6-day plan and time estimate.
+- [Plan](docs/plan.md): the 6-day plan and time estimate (both robots).
+- [Hexapod on ₹10k](docs/hexapod-budget.md): the build we're doing first: servos, budget, ESP32-S3 notes.
 
 ## Layout
 | Path | What |

@@ -94,6 +94,8 @@ Joint targets go through limits and a rate limiter before reaching the PCA9685, 
 
 ## Hexapod ("Rocky")
 
+> **Building first, on a ₹10k budget (2026-12-10):** 18 × MG996R on a compact build, an ESP32-S3 and a phone joystick. What changes is in [hexapod-budget](hexapod-budget.md). The full-size design below stays the upgrade path.
+
 **Target:** 18 DOF, ≤ 2.3 kg, coxa 5 cm, femur ~8-9 cm, curved tibia claws ~15-17 cm, feet ~15 cm from the coxa axis. It walks under a gamepad, has a round face with live eyes, and talks in Rocky's broken English through a laptop.
 
 ### Mechanics
