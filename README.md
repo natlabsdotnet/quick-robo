@@ -14,7 +14,8 @@ Quick robots from NatLabs: small machines on hobby servos, built in days, not mo
 - [Servos](docs/servos.md): what they use, what we need, torque sizing, power.
 - [Build](docs/build.md): how each robot is built: joints, electronics, firmware, get-up, Rocky's voice, reusable code, risks.
 - [Plan](docs/plan.md): the 6-day plan and time estimate (both robots).
-- [Hexapod on ₹10k](docs/hexapod-budget.md): the build we're doing first: servos, budget, ESP32-S3 notes.
+- [Which robot for ₹10k](docs/budget-10k.md): for a decent walk without jitter, the quadruped with 20 kg knees beats the all-MG996R hexapod.
+- [Hexapod on ₹10k](docs/hexapod-budget.md): the hexapod's budget build: servos, budget, ESP32-S3 and controller notes.
 
 ## Layout
 | Path | What |
