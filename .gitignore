@@ -1,0 +1,19 @@
+# Reference reels and frames: the creators' footage, kept local only
+reference/
+
+# CAD exports stay out of this public repo until the founder rules on standing order 9
+*.stl
+*.STL
+*.step
+*.stp
+*.3mf
+*.glb
+*.gltf
+*.obj
+*.xbf
+*.brep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
