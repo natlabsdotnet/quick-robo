@@ -15,12 +15,15 @@ Quick robots from NatLabs: small machines on hobby servos, built in days, not mo
 - [Build](docs/build.md): how each robot is built: joints, electronics, firmware, get-up, Rocky's voice, reusable code, risks.
 - [Plan](docs/plan.md): the 6-day plan and time estimate (both robots).
 - [Which robot for ₹10k](docs/budget-10k.md): for a decent walk without jitter, the quadruped with 20 kg knees beats the all-MG996R hexapod.
+- [Simulation](docs/simulation.md): both ₹10k designs in MuJoCo with the servos' real limits: speed, servo load, jitter ([report](out/sim/report.md)).
 - [Hexapod on ₹10k](docs/hexapod-budget.md): the hexapod's budget build: servos, budget, ESP32-S3 and controller notes.
 
 ## Layout
 | Path | What |
 |---|---|
 | `design/` | Sizing scripts. `servo_sizing.py` is the source of the torque numbers |
+| `sim/` | MuJoCo models of both robots with a hobby-servo model; `kaggle_job.py run` runs the study on Kaggle |
+| `out/sim/` | Study results: report, charts, numbers (videos stay local) |
 | `docs/` | Analysis, servo choice, plan |
 | `quadruped/`, `hexapod/` | CAD and firmware (coming) |
 | `reference/` | The reference reels and frames: local only, not committed |
