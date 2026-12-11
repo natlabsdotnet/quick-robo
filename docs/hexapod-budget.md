@@ -2,6 +2,14 @@
 
 2026-12-10. The founder's brief: build the hexapod first, on an ESP32-S3 (not counted in the budget), with a 3D-printed body, for **₹10,000 all in**. The quadruped is parked.
 
+> **Update, 2026-12-11 ([reality check](reality-check.md)): four changes to this build.**
+> - **Bucks:** two "300 W 20 A" buck modules (₹350-500 each) instead of the XL4016s. The realistic hexapod pulls 13-15 A peaks per side, and an XL4016 collapses near 9 A.
+> - **Bracket material:** print the servo brackets (coxa, femur and tibia pockets) in PETG, not PLA. The femur servo cases reach 55 °C within minutes of standing or walking.
+> - **Temperature sensors:** two NTCs or DS18B20s (~₹100) on the middle femur servos, so the firmware can sit the robot down before it overheats.
+> - **Withdrawn cut:** the "one XL4016 instead of two" cut below.
+>
+> The firmware sits the robot down (leg servos off) whenever it isn't performing, and walks in short bursts.
+
 ## Servos: 18 × MG996R (plus 1-2 spares)
 
 At ₹10k for everything, the servos get about ₹5.7-6k, about ₹300 each. Only the MG996R fits:
@@ -39,7 +47,7 @@ Assumptions and cuts:
 - **Cuts if prices land higher:**
   - one PCA9685 instead of two, driving 2 servos straight from the S3's LEDC (−₹230);
   - printed bushings instead of bearings (−₹400, faster wear);
-  - one XL4016 instead of two (−₹300, only with the ripple gait).
+  - ~~one XL4016 instead of two (−₹300, only with the ripple gait)~~ withdrawn 2026-12-11: the bucks need more headroom, not less ([reality check](reality-check.md)).
 - **If the ₹10k is for servos alone:** put 20 kg servos on the 6 femurs (DS3218MG, or a generic 20 kg) and MG996R on the other 12 (~₹9-10.7k). That keeps the reel's size and tripod gait.
 
 ## ESP32-S3 notes

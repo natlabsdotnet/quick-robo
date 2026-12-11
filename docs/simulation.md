@@ -2,6 +2,11 @@
 
 2026-12-11. The founder asked: "build both in simulation with exact constraints so i can see how much jitter or speed we are dealing with".
 
+> **Read this with the [reality check](reality-check.md) (2026-12-11).** That check found what this study left out and corrected it. It also found three flaws here:
+> - its "typical" MG996R was a digital servo, but most sold today are analog;
+> - the "load" of the poor (analog) units read the full-torque drive pulses, not the average;
+> - the 8-80 Hz measures leaked some gait motion at 1.0, 1.5 and 2.5 Hz.
+
 Code: `sim/` (MuJoCo 3.17). Results: `out/sim/` (`report.md`, charts, `results.json`, videos). Run it with `python sim/kaggle_job.py run` (on Kaggle, standing order 8), or `sim/study.py --quick --no-video` locally for a smoke test.
 
 ## What is modelled

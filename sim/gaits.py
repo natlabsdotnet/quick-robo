@@ -82,43 +82,73 @@ def hex_ik(leg, p):
 
 
 # ---------------------------------------------------------------- gait
+def foot_phase(phase, duty):
+    """(k, z): k runs +1/2 -> -1/2 through stance (the foot moves back under the body at constant speed) and
+    back to +1/2 through swing on a cycloid; z is the lift as a share of the step height."""
+    if phase < duty:
+        return 0.5 - phase / duty, 0.0
+    s = (phase - duty) / (1 - duty)
+    return -0.5 + (s - sin(2 * pi * s) / (2 * pi)), (1 - cos(2 * pi * s)) / 2
+
+
 def foot_offset(phase, duty, stride, step_h):
     """(dx, dz) of a foot relative to its nominal spot. dx forward."""
-    if phase < duty:
-        return stride / 2 - stride * (phase / duty), 0.0
-    s = (phase - duty) / (1 - duty)
-    return -stride / 2 + stride * (s - sin(2 * pi * s) / (2 * pi)), step_h * (1 - cos(2 * pi * s)) / 2
+    k, z = foot_phase(phase, duty)
+    return k * stride, z * step_h
 
 
 class Gait:
-    """Joint targets over time. gait: 'stand' or a key of PATTERNS. Walking starts at t_start, the stride
-    ramping up over P.RAMP_S."""
+    """Joint targets over time. gait: 'stand', 'standup' or a key of PATTERNS. Walking starts at t_start, the
+    stride ramping up over P.RAMP_S.
 
-    def __init__(self, robot, gait, f=1.0, stride=0.0, t_start=0.5, duty=None):
+    Each foot's stride is a 2D vector: forward `stride`, sideways `stride_y` (strafe), plus `yaw_step` (rad
+    per step) times the foot's tangent about the body centre (turning; positive = left, counter-clockwise).
+    `step_h` and `height` override the step height and the body height. 'standup' starts with the body on
+    the floor and the feet at z0 (body frame), and pushes the feet down to the standing height over T s."""
+
+    def __init__(self, robot, gait, f=1.0, stride=0.0, t_start=0.5, duty=None, step_h=None, height=None,
+                 stride_y=0.0, yaw_step=0.0, standup=None):
         self.robot, self.gait, self.f, self.stride, self.t_start = robot, gait, f, stride, t_start
+        self.stride_y, self.yaw_step, self.standup = stride_y, yaw_step, standup
         self.feet = quad_nominal_feet() if robot == "quad" else hex_nominal_feet()
+        if height is not None:
+            for p in self.feet.values():
+                p[2] = -height
         self.ik = quad_ik if robot == "quad" else hex_ik
         self.legs = list(self.feet)
-        self.step_h = P.STEP_HEIGHT[robot]
-        if gait != "stand":
+        self.step_h = P.STEP_HEIGHT[robot] if step_h is None else step_h
+        self.svec = {leg: np.array([stride, stride_y]) + yaw_step * np.array([-p[1], p[0]])
+                     for leg, p in self.feet.items()}
+        if gait not in ("stand", "standup"):
             self.offsets, self.duty = PATTERNS[gait]
             if duty:
                 self.duty = duty
 
+    def walking(self):
+        return self.gait not in ("stand", "standup")
+
     def speed_cmd(self):
-        return 0.0 if self.gait == "stand" else self.stride * self.f / self.duty
+        return self.stride * self.f / self.duty if self.walking() else 0.0
+
+    def yaw_rate_cmd(self):
+        return self.yaw_step * self.f / self.duty if self.walking() else 0.0
 
     def foot_targets(self, t):
         out = {}
         for leg, p0 in self.feet.items():
             p = p0.copy()
-            if self.gait != "stand" and t > self.t_start:
+            if self.gait == "standup":
+                a = min(1.0, max(0.0, (t - self.t_start) / self.standup["T"]))
+                a = a * a * (3 - 2 * a)                                   # smoothstep
+                p[2] = self.standup["z0"] + (p0[2] - self.standup["z0"]) * a
+            elif self.walking() and t > self.t_start:
                 tw = t - self.t_start
-                stride = self.stride * min(1.0, tw / P.RAMP_S)
+                ramp = min(1.0, tw / P.RAMP_S)
                 phase = (tw * self.f + self.offsets[leg]) % 1.0
-                dx, dz = foot_offset(phase, self.duty, stride, self.step_h)
-                p[0] += dx
-                p[2] += dz
+                k, z = foot_phase(phase, self.duty)
+                p[0] += k * self.svec[leg][0] * ramp
+                p[1] += k * self.svec[leg][1] * ramp
+                p[2] += z * self.step_h
             out[leg] = p
         return out
 

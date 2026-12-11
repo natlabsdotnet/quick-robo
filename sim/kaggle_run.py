@@ -1,4 +1,4 @@
-"""Kaggle kernel: install MuJoCo, run the Quick Robo study on the dataset's sources, leave the results in
+"""Kaggle kernel: install MuJoCo, run the Quick Robo study (or reality.py) on the dataset's sources, leave the results in
 /kaggle/working (fetched by kaggle_job.py into out/sim). Videos render with EGL on a GPU kernel, or OSMesa
 on a CPU kernel.
 """
@@ -17,7 +17,9 @@ src = os.path.dirname(glob.glob("/kaggle/input/**/study.py", recursive=True)[0])
 print("sim source:", src, sorted(os.listdir(src)), "cpus:", os.cpu_count(), "gpu:", gpu, flush=True)
 args_file = os.path.join(src, "run_args.txt")
 args = open(args_file).read().split() if os.path.exists(args_file) else []
+script_file = os.path.join(src, "script.txt")
+script = open(script_file).read().strip() if os.path.exists(script_file) else "study.py"
 env = dict(os.environ, MUJOCO_GL="egl" if gpu else "osmesa", PYOPENGL_PLATFORM="egl" if gpu else "osmesa",
            PYTHONPATH=src)
-subprocess.run([sys.executable, os.path.join(src, "study.py"), "--out", "/kaggle/working", *args],
+subprocess.run([sys.executable, os.path.join(src, script), "--out", "/kaggle/working", *args],
                check=True, env=env, cwd="/kaggle/working")

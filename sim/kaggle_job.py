@@ -3,6 +3,7 @@
   python kaggle_job.py run                 # push, wait, fetch into ../out/sim
   python kaggle_job.py run --args="--only quad --no-video"
   python kaggle_job.py run --cpu           # CPU kernel (videos via OSMesa) if the GPU quota is busy
+  python kaggle_job.py run --cpu --tag reality --script reality.py --args="--jobs 4" --out ../out/reality
   python kaggle_job.py status | fetch
 
 Pattern copied from the lab's quadruped runner. The dataset carries the sim sources and the kernel runs
@@ -20,7 +21,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 USER = json.load(open(os.path.expanduser("~/.kaggle/kaggle.json")))["username"]
 STAGE = os.path.join(HERE, ".stage")
-SOURCES = ("params.py", "servo.py", "robots.py", "gaits.py", "study.py", "plots.py")
+SOURCES = ("params.py", "servo.py", "robots.py", "gaits.py", "study.py", "plots.py", "reality.py")
 
 
 def names(tag):
@@ -48,6 +49,7 @@ def push(a):
     for f in SOURCES:
         shutil.copy(os.path.join(HERE, f), ds)
     open(os.path.join(ds, "run_args.txt"), "w").write(a.args or "")
+    open(os.path.join(ds, "script.txt"), "w").write(a.script)
     json.dump({"title": dataset.split("/")[1], "id": dataset, "licenses": [{"name": "other"}]},
               open(os.path.join(ds, "dataset-metadata.json"), "w"))
     if kaggle("datasets", "status", dataset, check=False, quiet=True).returncode == 0:
@@ -115,5 +117,6 @@ if __name__ == "__main__":
     ap.add_argument("--args", help='extra study.py arguments; use the = form: --args="--only quad"')
     ap.add_argument("--out", help="fetch into this folder (default ../out/sim[-tag])")
     ap.add_argument("--cpu", action="store_true", help="CPU kernel when the GPU quota is busy")
+    ap.add_argument("--script", default="study.py", help="study.py (default) or reality.py")
     a = ap.parse_args()
     {"run": run, "push": push, "status": status, "fetch": fetch}[a.cmd](a)

@@ -51,6 +51,16 @@ QUALITY = {
                         e_full=5.0, u_min=0.15, kd=0.0),
         "poor":    dict(torque_factor=0.75, backlash_deg=2.5, pot_sd=0.25, pot_q=0.35, mode="pulse", hz=50,
                         e_full=6.0, u_min=0.20, kd=0.0),
+        # "real" (reality check, 2026-12-11): what the research found a typical MG996R sold today to be.
+        # Teardowns show MG995/MG996R clones run the analog AA51880 chip, which gives the motor one stretched
+        # drive pulse per input frame and coasts between pulses, so "digital" is marketing for most units.
+        # Bench tests put a typical unit at ~9.5 kg*cm at 6 V (86 %) and listings at 0.17-0.20 s/60 deg.
+        "real":    dict(torque_factor=0.86, speed_factor=0.82, backlash_deg=1.5, pot_sd=0.15, pot_q=0.25,
+                        mode="pulse", hz=50, e_full=5.0, u_min=0.15, kd=0.0),
+        # the AA51880 datasheet gives no numbers for its pulse stretcher: a softer bracket (full drive at 8 deg
+        # of error, 1 ms minimum pulse) beside "real" (5 deg, 3 ms)
+        "real_soft": dict(torque_factor=0.86, speed_factor=0.82, backlash_deg=1.5, pot_sd=0.15, pot_q=0.25,
+                          mode="pulse", hz=50, e_full=8.0, u_min=0.05, kd=0.0),
     },
     "DS3218MG": {
         "ideal":   dict(torque_factor=1.00, backlash_deg=0.02, pot_sd=0.0, pot_q=0.01, mode="pwm", hz=1000,
@@ -61,6 +71,11 @@ QUALITY = {
                         e_full=2.5, u_min=0.08, kd=0.25),
         "poor":    dict(torque_factor=0.90, backlash_deg=1.0, pot_sd=0.10, pot_q=0.18, mode="pwm", hz=300,
                         e_full=3.0, u_min=0.10, kd=0.15),
+        # a real digital servo (MCU, 330 Hz input); no measurements found, so the typical unit
+        "real":    dict(torque_factor=0.95, speed_factor=1.0, backlash_deg=0.6, pot_sd=0.06, pot_q=0.12, mode="pwm",
+                        hz=330, e_full=2.5, u_min=0.08, kd=0.25),
+        "real_soft": dict(torque_factor=0.95, speed_factor=1.0, backlash_deg=0.6, pot_sd=0.06, pot_q=0.12, mode="pwm",
+                          hz=330, e_full=2.5, u_min=0.08, kd=0.25),
     },
 }
 
@@ -101,6 +116,30 @@ HEX_LIGHT_BODY_MASS = 0.53          # the 1.8 kg variant: 1500 mAh pack, thin sh
 # ---------------------------------------------------------------- contact (E)
 FLOOR_MU_SCALE = 1.0
 SOLREF_CONTACT = (0.004, 1.0)
+
+# ---------------------------------------------------------------- reality checks (sim/reality.py) (E)
+# Heat. Per servo, two nodes: the motor winding, and the motor housing with the servo case around it.
+# Winding -> housing R_wh / C_w (the winding warms within a minute); housing -> air R_ha / C_h (the case takes
+# ~15-20 min). Proxies: Maxon A-max 22 (6 / 20 K/W, 10 s / 313 s) and Faulhaber 2224 (5 / 20 K/W, 7 s / 440 s),
+# bare motors in free air; ours is an iron-core motor shut in a plastic case in a printed pocket. Estimates.
+THERMAL = {
+    "low":  dict(R_wh=5.0, C_w=8.0, R_ha=20.0, C_h=45.0),     # case open to moving air
+    "mid":  dict(R_wh=10.0, C_w=5.0, R_ha=30.0, C_h=35.0),
+    "high": dict(R_wh=15.0, C_w=3.0, R_ha=45.0, C_h=25.0),    # case closed in a printed pocket
+}
+T_AMB = 30.0                     # C, an indoor event hall
+A_CU = 0.0039                    # copper resistance, per K
+A_MAG = -0.0020                  # ferrite magnet flux, per K (motor KE -0.19 %/K)
+T_WINDING_LIMIT = 100.0          # C, winding (cheap motors: insulation class unknown; Maxon A-max 85, Faulhaber 125)
+T_CASE_LIMIT = 55.0              # C, the MG996R's rated ambient; PLA brackets soften from 55-60 C
+T_CASE_LIMIT_PETG = 70.0         # C, with PETG brackets (softens near 80 C): the servo's own plastics and pot set it
+# Power. The XL4016's switch limit is 10 A typical (peak inductor current): the output collapses near 9 A,
+# not the "12 A peak" of module listings, and it holds only ~5 A continuously without a fan.
+BUCK_LIMIT_REAL_A = 9.0          # A (8-10)
+BUCK_LIMIT_20A_A = 15.0          # A, a "300 W 20 A" module (15 A continuous suggested)
+R_LEAD = 0.11                    # ohm, one servo's 30 cm 26 AWG lead (80 mOhm) + two crimp contacts (30 mOhm)
+R_BUS_DIRECT = 0.02              # ohm, an 18 AWG bus from the buck to the servo headers
+R_BUS_PCA = 0.05                 # ohm, servo power through a PCA9685 board's terminal, FET and traces
 
 # ---------------------------------------------------------------- gaits (D)
 STEP_HEIGHT = {"quad": 0.03, "hex": 0.03}

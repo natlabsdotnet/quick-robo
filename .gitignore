@@ -23,3 +23,4 @@ out/**/*.mp4
 sim/.stage/
 out/sim/traces.npz
 out/sim/*.log
+out/reality/*.log
