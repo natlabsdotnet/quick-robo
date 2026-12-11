@@ -18,6 +18,7 @@ Quick robots from NatLabs: small machines on hobby servos, built in days, not mo
 - [Simulation](docs/simulation.md): both ₹10k designs in MuJoCo with the servos' real limits: speed, servo load, jitter ([report](out/sim/report.md)).
 - [Reality check](docs/reality-check.md): what that simulation left out (servo heat, analog MG996Rs, calibration, real buck limits, a heavier build, turning, standing up, floors), a realistic model, and the bench tests that settle the rest ([report](out/reality/report.md)).
 - [Hexapod on ₹10k](docs/hexapod-budget.md): the hexapod's budget build: servos, budget, ESP32-S3 and controller notes.
+- [Hexapod BOM](docs/bom.md): the shopping list, with the reality-check changes.
 
 ## Layout
 | Path | What |

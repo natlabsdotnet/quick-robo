@@ -1,10 +1,10 @@
 # Hexapod on a ₹10,000 budget
 
-2026-12-10. The founder's brief: build the hexapod first, on an ESP32-S3 (not counted in the budget), with a 3D-printed body, for **₹10,000 all in**. The quadruped is parked.
+**Shopping list: [bom.md](bom.md).** 2026-12-10. The founder's brief: build the hexapod first, on an ESP32-S3 (not counted in the budget), with a 3D-printed body, for **₹10,000 all in**. The quadruped is parked.
 
 > **Update, 2026-12-11 ([reality check](reality-check.md)): four changes to this build.**
 > - **Bucks:** two "300 W 20 A" buck modules (₹350-500 each) instead of the XL4016s. The realistic hexapod pulls 13-15 A peaks per side, and an XL4016 collapses near 9 A.
-> - **Bracket material:** print the servo brackets (coxa, femur and tibia pockets) in PETG, not PLA. The femur servo cases reach 55 °C within minutes of standing or walking.
+> - **Bracket material:** PETG would hold its shape better, but the founder is printing in PLA (2026-12-11). So the servo pockets get air gaps and vents, and the firmware sits the robot down at 50 °C.
 > - **Temperature sensors:** two NTCs or DS18B20s (~₹100) on the middle femur servos, so the firmware can sit the robot down before it overheats.
 > - **Withdrawn cut:** the "one XL4016 instead of two" cut below.
 >

@@ -1,0 +1,50 @@
+# Hexapod BOM (market run, 2026-12-11)
+
+The ₹10k hexapod: 18 × MG996R on a compact, 3D-printed body, an ESP32-S3, and the founder's FlySky FS-CT6B with its FS-R6B receiver. It includes the [reality check](reality-check.md)'s changes: 20 A bucks, temperature sensors, spare servos, and servo power on its own bus.
+
+**Already on hand (founder):** FS-CT6B + FS-R6B, PLA filament (~1.1 kg), the ESP32-S3 (outside the budget). **Also needed:** a LiPo balance charger, a soldering iron (for heat-set inserts), a multimeter.
+
+## Must buy
+
+| Item | Qty | ~₹ | Why / check |
+|---|---|---|---|
+| MG996R servo, 180°, metal gear, all from one batch | 21 (18 + 3 spares) | 270-450 each | Screen them all and keep the best 18 ([bench tests](reality-check.md#bench-tests-what-no-simulation-can-settle)) |
+| PCA9685 16-channel servo driver board | 2 | 250 each | One per side; signal only, servo power bypasses its terminal |
+| "300 W 20 A" DC-DC step-down buck (CC/CV) | 2 | 350-500 each | One per side at 6.0 V. An XL4016 collapses near 9 A; the hexapod peaks at 13-15 A per side |
+| MP1584 mini buck, 5 V | 2 (1 spare) | 60 each | ESP32-S3, PCA9685 logic, receiver, display, sensors |
+| 3S LiPo 2200 mAh, 25-30C, XT60 | 1 (2 better) | 1,500 each | About an hour per pack if the robot sits between demos |
+| 695ZZ bearing, 5 × 13 × 4 mm | 20 | 20-25 each | One opposite each servo horn |
+| DS18B20 temperature sensor (TO-92) | 3 | 70 each | On the middle femur servos: the firmware sits the robot down at 50 °C (PLA brackets) |
+| GC9A01 1.28" round TFT, 240 × 240 | 1 | 400 | Rocky's face |
+| XT60 connector pairs | 3 | 50 each | |
+| Inline blade-fuse holder + 25 A blade fuses | 1 + 3 | 100 | Main fuse at the battery |
+| Silicone wire: 14 AWG red + black (1 m each), 18 AWG red + black (2 m each) | | 250 | 14 AWG battery → bucks; 18 AWG servo buses |
+| 1000 µF 16 V electrolytic capacitors, plus one 470 µF | 6 + 1 | 100 | One per leg pair on the servo buses |
+| Perfboard 7 × 9 cm + male pin-header strips (1 × 40) | 3 + 6 | 200 | Two servo power hubs (thick V+/GND rails, signal from the PCA9685) |
+| Dupont jumpers, F-F and M-F | 1 pack each | 150 | |
+| Servo extension leads, 20 cm | 6 | 120 | For the legs whose leads fall short |
+| M3 screw assortment (6-25 mm) with nuts and washers | 1 box | 400 | Servo tabs, horns, plates |
+| M3 brass heat-set inserts (M3 × 5) | 100 | 200 | |
+| M5 × 20 bolts, M5 nyloc nuts, M5 washers | 20 + 20 + 40 | 150 | Joint axles through the bearings |
+| Resistor kit (4.7 kΩ, 1 kΩ, 2.2 kΩ, 3.3 kΩ needed) | 1 | 100 | Sensor pull-up, receiver signal protection |
+| Heat-shrink, zip ties, Velcro battery strap, double-sided foam tape | | 250 | |
+| **Total** | | **≈ ₹11-12k** | at ~₹300 a servo |
+
+The reality-check fixes add about ₹1k over the ₹10k plan: three spares, the 20 A bucks, the sensors and the hubs. To stay nearer ₹10k, buy the servos near ₹270 and take two spares instead of three.
+
+## Strongly recommended
+
+| Item | Qty | ~₹ | Why |
+|---|---|---|---|
+| Servo tester (3-channel) | 1 | 200 | Test every MG996R at the counter: a full sweep; reject gritty, clicking or jittery units |
+| 25T aluminium round disc horn, 4 × M3 holes | 20 | 60-100 each | Much stiffer than the plastic horns. Buy one type; one is kept aside and measured for the CAD |
+| Second 3S 2200 mAh LiPo | 1 | 1,500 | Swap packs at the event |
+| 40 mm 5 V fan | 2 | 80 each | With PLA brackets, roughly doubles the walking time before the servos get hot |
+| Blue threadlocker | 1 | 150 | Horn screws work loose in transport |
+
+## At the shop
+- Take one MG996R to the hardware stall and match screws to its mounting tabs: M3 with washers, or M4.
+- The LiPo should read about 11.1-11.5 V (storage charge).
+- Each buck should have both trim pots, voltage and current limit. Set 6.0 V and the current limit to maximum before any servo is connected.
+
+Related: [hexapod-budget](hexapod-budget.md) · [reality check](reality-check.md) · [build](build.md)
