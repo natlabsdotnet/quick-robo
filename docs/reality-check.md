@@ -195,7 +195,7 @@ Ranked by value for the event:
 6. **Calibration (firmware plus about 30 minutes, ₹0).**
    - Measure each PCA9685's 50 Hz frame with an ESP32 capture pin and set its oscillator frequency.
    - Then calibrate every servo at two angles, not just its centre.
-   - Uncalibrated clocks halve the speed; good calibration halves the tremor.
+   - Uncalibrated clocks halve the speed at 1.6 Hz. Two-point calibration nearly halves a standing femur's heat (6.9 → 3.8 W) and stops the standing tibia hunting (3.5° → 0.7°); its effect on walking tremor is small (8-16 %).
 7. **Screen the servos (₹0, buy 2-3 spares):** keep the best 18 of 20-21 (bench test 2).
 8. **100 Hz frames (firmware, ₹0, after the bench check):** a third to two fifths less tremor while walking.
 9. **A small fan over the legs (about ₹100-200, optional):** nearly doubles the walking time per cycle.
