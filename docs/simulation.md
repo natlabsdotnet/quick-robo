@@ -42,8 +42,53 @@ An **ideal** run (same motor and gears, no slack, noise or dead band) is the ref
 - The quadruped trots at duty 0.65 (four feet down briefly between steps); duty 0.55 rocked and slipped to half speed.
 - The hexapod uses tripod, ripple and wave gaits.
 
-## Results
+## Results (Kaggle run 2026-12-11, `out/sim/report.md` has every number)
 
-See `out/sim/report.md` for every number. The summary follows.
+| Typical servos | Speed (sim / commanded) | Body shake | Body rock | Hardest servo, p95 of stall |
+|---|---|---|---|---|
+| Quadruped trot 1.5 Hz | 11.4 / 11.5 cm/s | 21 °/s | 0.8° | hip pitch (MG996R) 0.70 |
+| Quadruped trot 2.0 Hz | **19.3** / 18.5 cm/s | 24 °/s | 0.7° | hip pitch 0.80 |
+| Quadruped trot 2.5 Hz | 21.5 / 25.0 cm/s | 41 °/s | 1.8° | hip pitch 0.90 |
+| Hexapod ripple 1.0 Hz | 7.3 / 7.5 cm/s | 9 °/s | 0.2° | femur 0.51 |
+| Hexapod tripod 1.2 Hz | 11.4 / 12.0 cm/s | 9 °/s | 0.1° | femur 0.55 |
+| Hexapod tripod 1.6 Hz | **15.0** / 16.0 cm/s | 10 °/s | 0.2° | femur 0.66 |
+| Hexapod tripod 2.0 Hz | 21.2 / 20.0 cm/s | 13 °/s | 0.2° | femur 0.89 |
+
+**Standing still**, worst joint wobble and drive reversals per second (the buzz you hear):
+
+| | good servos | typical | poor |
+|---|---|---|---|
+| Quadruped | 0.02°, 0/s | 0.03°, 1/s | 0.82° (hip roll), 13/s |
+| Hexapod | 0.33° (coxa), 10/s | 0.64° (coxa), 11/s | 1.58° (coxa), 14/s |
+
+### What it means
+1. **Top speed is about the same:** both reach ~20 cm/s with their hardest servo at ~0.8-0.9 of stall. At comfortable loads (≤ 0.7) the **hexapod is faster**: 15 cm/s against the quadruped's 11.4 cm/s.
+2. **The hexapod walks far smoother:** 9-13 °/s of body shake against the quadruped's 21-24 °/s, and a tenth of the rock.
+   - The ideal-servo references split the cause. The hexapod on perfect servos shakes 3.5 °/s, so its MG996Rs add ~60 % of its small shake.
+   - The quadruped shakes 24 °/s even on perfect servos: its shake comes from the open-loop trot (two feet down, impacts), not the servos.
+3. **The quadruped's MG996R hip pitch, not the knee, is its weak joint.** Every swing has to accelerate that servo's own reflected rotor inertia (~0.003 kg·m², more than the whole leg).
+4. **The hexapod's real jitter problem is standing still:** its unloaded coxa servos hunt back and forth inside their gear backlash (0.64°, 11 reversals/s on typical MG996Rs).
+   - Fix, simulated: the firmware stops the coxa PWM while the robot stands still. Body shake drops from 5.6 to 1.5 °/s, and the legs settle within ~1°.
+   - With poor clones the legs wander ~14°, so buy decent MG996Rs.
+5. **The hexapod is robust; the quadruped's trot is fragile.**
+   - The hexapod walks at its commanded speed with good, typical, poor and ideal servos alike.
+   - The quadruped trot falls to half speed at duty 0.55, and to 9.6 cm/s with stiffer (ideal) servos or with poor clones, which rock it 4.4° with the hip rolls saturated 30 % of the time. An IMU balance loop would help it most; that is tuning time the six days don't have.
+6. **Power:** 5.5-10 A per robot while walking, peaks ≤ 10.4 A per buck on typical servos. Poor servos sag the rail to ~5.1 V.
+
+**Verdict:** under ₹10k, for a decent walk without jitter, **the hexapod (18 × MG996R)** wins.
+- Walk the tripod at 1.2-1.6 Hz (11-15 cm/s); use 2.0 Hz (21 cm/s) in bursts.
+- Relax the coxa servos when standing.
+- Buy decent MG996Rs.
+
+This reverses the static sizing in [budget-10k](budget-10k.md), which picked the quadruped for two reasons that don't hold:
+- it put half the hexapod's weight on the middle leg (this geometry gives 41 %);
+- it couldn't see the quadruped's swing dynamics or how fragile an open-loop trot is.
+
+### Limits
+- **Gaits are open loop.** An IMU loop would improve the quadruped the most.
+- **Servo internals are estimated** and bracketed (good / typical / poor).
+- **Geometry and masses are the design targets.** Re-run with the CAD's exact masses.
+- **Test conditions:** a flat floor, no cable drag.
+- **Videos** (local, `out/sim/*.mp4`): the floor shows some distant aliasing; cosmetic.
 
 Related: [budget-10k](budget-10k.md) · [servos](servos.md) · [hexapod-budget](hexapod-budget.md)

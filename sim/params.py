@@ -41,9 +41,10 @@ IDLE_A = 0.01                    # A, servo electronics
 # dead band. kd: damping on the output speed (share of full drive at no-load speed). backlash_deg: total gear lash.
 QUALITY = {
     "MG996R": {
-        # "ideal" is a diagnostic: the same motor and gears with no slack, noise or dead band
+        # "ideal" is a reference: the same motor and gears with no slack, noise or dead band, and a well-damped
+        # loop (full drive at 3 deg error, damping ratio ~0.7). A stiffer 0.5 deg band chattered against the floor.
         "ideal":   dict(torque_factor=1.00, backlash_deg=0.02, pot_sd=0.0, pot_q=0.01, mode="pwm", hz=1000,
-                        e_full=0.5, u_min=0.0, kd=0.3, deadband_us=0.1),
+                        e_full=3.0, u_min=0.0, kd=1.4, deadband_us=0.1),
         "good":    dict(torque_factor=1.00, backlash_deg=1.0, pot_sd=0.08, pot_q=0.18, mode="pwm", hz=200,
                         e_full=4.0, u_min=0.12, kd=0.0),
         "typical": dict(torque_factor=0.85, backlash_deg=1.5, pot_sd=0.15, pot_q=0.25, mode="pwm", hz=200,
@@ -53,7 +54,7 @@ QUALITY = {
     },
     "DS3218MG": {
         "ideal":   dict(torque_factor=1.00, backlash_deg=0.02, pot_sd=0.0, pot_q=0.01, mode="pwm", hz=1000,
-                        e_full=0.5, u_min=0.0, kd=0.3, deadband_us=0.1),
+                        e_full=3.0, u_min=0.0, kd=1.4, deadband_us=0.1),
         "good":    dict(torque_factor=1.00, backlash_deg=0.4, pot_sd=0.04, pot_q=0.09, mode="pwm", hz=330,
                         e_full=2.0, u_min=0.06, kd=0.3),
         "typical": dict(torque_factor=0.95, backlash_deg=0.6, pot_sd=0.06, pot_q=0.12, mode="pwm", hz=330,

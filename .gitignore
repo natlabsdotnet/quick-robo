@@ -21,3 +21,5 @@ __pycache__/
 # study outputs: videos stay local
 out/**/*.mp4
 sim/.stage/
+out/sim/traces.npz
+out/sim/*.log

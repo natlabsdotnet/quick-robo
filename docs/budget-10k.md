@@ -2,7 +2,15 @@
 
 2026-12-10. The founder's question: "i want a decent walk speed without jitters, which one is possible under 10k? the hexapod or the quadruped with better servos". The budget is ₹10k all in, excluding the ESP32-S3, with a 3D-printed body.
 
-## Answer: the quadruped, with the strong servos only on the knees
+> **Update, 2026-12-11: the simulation reverses this. Build the hexapod.** Both designs in MuJoCo with the servos' real limits ([simulation](simulation.md)):
+> - the hexapod walks 2-2.5× smoother;
+> - it is faster at comfortable servo loads (15 against 11.4 cm/s);
+> - it reaches the same ~20 cm/s top speed;
+> - it keeps walking whatever the servo quality.
+>
+> Its one jitter problem, the coxa servos buzzing while standing, is fixed in firmware. The quadruped's open-loop trot shakes 24 °/s even on perfect servos, and its MG996R hip pitches are the weak joint. The static reasoning below is kept for the record.
+
+## Answer (static sizing, superseded): the quadruped, with the strong servos only on the knees
 
 A quadruped with 12 good servos doesn't fit: 12 × 20 kg servos cost ₹11-14k before anything else. But its load sits on 4 joints, the knees. So **4 × 20 kg servos on the knees and 8 × MG996R on the hips**, on a robot about 80 % of the reel's size, fits ₹10k. It trots about twice as fast as the ₹10k hexapod, with its hardest-working joints at half their stall torque.
 

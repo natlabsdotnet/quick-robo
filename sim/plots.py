@@ -25,7 +25,7 @@ plt.rcParams.update({
 
 def run_label(r):
     if r["gait"] == "stand":
-        return f"{SHORT[r['robot']]} standing"
+        return f"{SHORT[r['robot']]} standing" + (" (coxa servos off)" if r.get("relax") else "")
     s = f"{SHORT[r['robot']]} {r['gait']} {r['f']:.1f} Hz"
     if r.get("light"):
         s += " (1.8 kg)"
@@ -70,7 +70,9 @@ def chart_speed(results, out):
                label="commanded")
     ax.set_yticks(y, [run_label(r) for r in rs])
     ax.set_xlim(0, max(max(r["speed_cmd_cms"], r["speed_cms"]) for r in rs) * 1.32)
-    _bar_end_labels(ax, bars, [f"{r['speed_cms']:.1f} cm/s" + ("  fell" if r["fell"] else "") for r in rs])
+    for yy, r in zip(y, rs):
+        ax.text(max(r["speed_cms"], r["speed_cmd_cms"]) + ax.get_xlim()[1] * 0.015, yy,
+                f"{r['speed_cms']:.1f} cm/s" + ("  fell" if r["fell"] else ""), va="center", color=TEXT, fontsize=9)
     ax.set_xlabel("forward speed, cm/s (bar = simulated, tick = commanded)")
     ax.set_title("How fast each robot really walks (typical servos)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=C[k]) for k in ("quad", "hex")]
@@ -152,7 +154,10 @@ def chart_shake(results, out):
                    linewidths=1.2, zorder=3, label="same gait on ideal servos")
         ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.2), fontsize=8)
     ax.set_xlim(0, max(r["vibration_dps"] for r in rs) * 1.45)
-    _bar_end_labels(ax, bars, [f"{r['vibration_dps']:.0f} °/s, rock {r['wobble_deg']:.1f}°" for r in rs])
+    for yy, r in zip(y, rs):
+        xr = max(r["vibration_dps"], ideal[r["name"]]["vibration_dps"] if r["name"] in ideal else 0)
+        ax.text(xr + ax.get_xlim()[1] * 0.015, yy, f"{r['vibration_dps']:.0f} °/s, rock {r['wobble_deg']:.1f}°",
+                va="center", color=TEXT, fontsize=9)
     ax.set_yticks(y, [run_label(r) for r in rs])
     ax.set_xlabel("body shake: gyro RMS in the 8-80 Hz band, °/s (lower is smoother)")
     ax.set_title("How much the body shakes while walking")

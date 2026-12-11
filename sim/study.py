@@ -46,6 +46,8 @@ def runs(quick=False):
     add(name="hex_tripod_1.6Hz", robot="hex", gait="tripod", f=1.6, stride=0.05, seconds=sec_walk, video=True)
     add(name="hex_tripod_2.0Hz", robot="hex", gait="tripod", f=2.0, stride=0.05, seconds=sec_walk)
     add(name="hex_tripod_1.2Hz_light", robot="hex", gait="tripod", f=1.2, stride=0.05, seconds=sec_walk, light=True)
+    add(name="hex_stand_coxa_off", robot="hex", gait="stand", seconds=sec_stand, relax=["coxa"])
+    add(name="hex_stand_coxa_off_poor", robot="hex", gait="stand", seconds=sec_stand, relax=["coxa"], quality="poor")
     add(name="quad_trot_2.0Hz_ideal", robot="quad", gait="trot", f=2.0, stride=0.06, seconds=sec_walk, quality="ideal")
     add(name="hex_tripod_1.2Hz_ideal", robot="hex", gait="tripod", f=1.2, stride=0.05, seconds=sec_walk, quality="ideal")
     add(name="hex_ripple_1.0Hz_ideal", robot="hex", gait="ripple", f=1.0, stride=0.05, seconds=sec_walk, quality="ideal")
@@ -150,6 +152,9 @@ def simulate(cfg, out=None, video=False, seed=1):
         renderer = mujoco.Renderer(model, height=480, width=640)
         writer = imageio.get_writer(os.path.join(out, f"{cfg['name']}.mp4"), fps=30, quality=7, macro_block_size=8)
         next_frame = 0.0
+    relax = None
+    if cfg.get("relax"):
+        relax = np.array([i for i, nme in enumerate(joints) if any(nme.endswith(r) for r in cfg["relax"])])
     rev0 = None
     t_window = (g.t_start + P.RAMP_S + 1.0) if cfg["gait"] != "stand" else 1.0
 
@@ -161,6 +166,8 @@ def simulate(cfg, out=None, video=False, seed=1):
         q_out = data.qpos[qm] + data.qpos[qb]
         w_m = data.qvel[vm]
         tau, cur, i_group = bank.step(t, q_out, w_m, w_m + data.qvel[vb])
+        if relax is not None and t > 1.0:                # firmware stops the PWM to these servos: motor off
+            tau[relax] = 0.0
         data.ctrl[act] = tau
         mujoco.mj_step(model, data)
         if rev0 is None and t >= t_window:

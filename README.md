@@ -6,7 +6,7 @@ Quick robots from NatLabs: small machines on hobby servos, built in days, not mo
 
 | Robot | Reference | Servos | Status |
 |---|---|---|---|
-| **Hexapod**: talking "Rocky"-style spider with a round eye screen | [reel](https://www.instagram.com/reel/Dfhx7ztN-jJ/) | 18 × MG996R on a compact build (₹10k budget); full-size option: 6 × DS3225MG + 12 × DS3218MG | **Building first** (2026-12-10): ESP32-S3, printed body. CAD next |
+| **Hexapod**: talking "Rocky"-style spider with a round eye screen | [reel](https://www.instagram.com/reel/Dfhx7ztN-jJ/) | 18 × MG996R on a compact build (₹10k budget); full-size option: 6 × DS3225MG + 12 × DS3218MG | **The pick** (2026-12-10, confirmed by simulation 2026-12-11): ESP32-S3, printed body, FlySky CT6B. CAD next |
 | **Quadruped**: Spot-style, walks and gets back up after a fall | [reel](https://www.instagram.com/reel/DgaCb0jtQCn/) | 8 × DS3218MG (hips) + 4 × DS3225MG (knees), 270° | Analysed 2026-12-10; parked |
 
 ## Docs
