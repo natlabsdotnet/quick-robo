@@ -29,6 +29,20 @@ Every joint is the same module:
   - tibia −148° to −80° relative to the femur (−120 is the standing claw, −136 a 3 cm step, −146 a 5 cm step).
 - **Electronics under the shell:** at least 10.8 mm of headroom everywhere.
 
+### Fixes found by stricter checks (2026-12-11, same day)
+A function check (each part against v1's functional features) and a whole-robot check that also tests body parts against each other found three bugs. All three are fixed, and the robot standing is clear again:
+- **The two middle coxa servos couldn't go in.**
+  - Two deck standoffs sat inside each servo's inner tab corners, so the servo could not drop into the top plate.
+  - **Fix:** the deck standoffs moved to (±30, 0) and (±16, ±30), and the body pillars to (±46, 0) and (±30, ±12) (mm from the body centre).
+- **The shell couldn't seat.** The eye pod came down onto the deck's front shell-screw block.
+  - **Fix:** the four shell screws moved to the diagonals (45°, 135°, 225°, 315°).
+- **The eye ring hit the deck, and its inserts had 0.6 mm walls.**
+  - **Fix:** the eye ring's flange is now a bar across its two screws, and the eye pod is 2 mm wider in radius (58 mm), which gives the inserts 2 mm walls.
+
+The fit coupon and the leg parts did not change. The top and bottom plates, the deck, the shell and the eye ring were re-exported.
+
+The robot's look is being reworked as a few mocks on this same functional CAD.
+
 ## Printed parts
 
 | Part | Qty | Print | Notes |
