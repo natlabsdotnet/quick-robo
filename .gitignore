@@ -24,3 +24,6 @@ sim/.stage/
 out/sim/traces.npz
 out/sim/*.log
 out/reality/*.log
+
+# CAD stays local until the founder rules on standing order 9 (no precise CAD in a public repo)
+hexapod/cad/

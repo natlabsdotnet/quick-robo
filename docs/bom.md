@@ -13,7 +13,6 @@ The ₹10k hexapod: 18 × MG996R on a compact, 3D-printed body, an ESP32-S3, and
 | "300 W 20 A" DC-DC step-down buck (CC/CV) | 2 | 350-500 each | One per side at 6.0 V. An XL4016 collapses near 9 A; the hexapod peaks at 13-15 A per side |
 | MP1584 mini buck, 5 V | 2 (1 spare) | 60 each | ESP32-S3, PCA9685 logic, receiver, display, sensors |
 | 3S LiPo 2200 mAh, 25-30C, XT60 | 1 (2 better) | 1,500 each | About an hour per pack if the robot sits between demos |
-| 695ZZ bearing, 5 × 13 × 4 mm | 20 | 20-25 each | One opposite each servo horn |
 | DS18B20 temperature sensor (TO-92) | 3 | 70 each | On the middle femur servos: the firmware sits the robot down at 50 °C (PLA brackets) |
 | GC9A01 1.28" round TFT, 240 × 240 | 1 | 400 | Rocky's face |
 | XT60 connector pairs | 3 | 50 each | |
@@ -23,27 +22,31 @@ The ₹10k hexapod: 18 × MG996R on a compact, 3D-printed body, an ESP32-S3, and
 | Perfboard 7 × 9 cm + male pin-header strips (1 × 40) | 3 + 6 | 200 | Two servo power hubs (thick V+/GND rails, signal from the PCA9685) |
 | Dupont jumpers, F-F and M-F | 1 pack each | 150 | |
 | Servo extension leads, 20 cm | 6 | 120 | For the legs whose leads fall short |
-| M3 screw assortment (6-25 mm) with nuts and washers | 1 box | 400 | Servo tabs, horns, plates |
-| M3 brass heat-set inserts (M3 × 5) | 100 | 200 | |
-| M5 × 20 bolts, M5 nyloc nuts, M5 washers | 20 + 20 + 40 | 150 | Joint axles through the bearings |
+| M3 × 6 / × 8 / × 10 screws | 75 / 85 / 25 | ~250 | Servo tabs / horns, deck, shell / pivots, plates ([hexapod-cad](hexapod-cad.md#hardware-per-robot)) |
+| M3 brass heat-set inserts, 5 mm (and 4 mm) | 105 (+ 6) | ~250 | Measure their outside diameter: the CAD's holes are 4.2 mm |
+| 25T aluminium round disc horn, 4 × M3 holes | 18 + 2 | 60-100 each | The joints are designed around it |
+| Blue threadlocker, a little grease | 1 each | 250 | Horn screws; the 18 printed pivot pins |
 | Resistor kit (4.7 kΩ, 1 kΩ, 2.2 kΩ, 3.3 kΩ needed) | 1 | 100 | Sensor pull-up, receiver signal protection |
 | Heat-shrink, zip ties, Velcro battery strap, double-sided foam tape | | 250 | |
 | **Total** | | **≈ ₹11-12k** | at ~₹300 a servo |
 
 The reality-check fixes add about ₹1k over the ₹10k plan: three spares, the 20 A bucks, the sensors and the hubs. To stay nearer ₹10k, buy the servos near ₹270 and take two spares instead of three.
 
+**Changed during the market run (2026-12-11):**
+- **No bearings and nothing M5** (not available). Each joint turns on a printed shoulder pin, clamped by an M3 × 10 into a 5 mm insert.
+- **The founder's M3 stock** (6, 8 and 10 mm screws; 4 and 5 mm inserts; nuts) covers every joint.
+- **The 25T aluminium horns** are now part of the design.
+
 ## Strongly recommended
 
 | Item | Qty | ~₹ | Why |
 |---|---|---|---|
 | Servo tester (3-channel) | 1 | 200 | Test every MG996R at the counter: a full sweep; reject gritty, clicking or jittery units |
-| 25T aluminium round disc horn, 4 × M3 holes | 20 | 60-100 each | Much stiffer than the plastic horns. Buy one type; one is kept aside and measured for the CAD |
 | Second 3S 2200 mAh LiPo | 1 | 1,500 | Swap packs at the event |
 | 40 mm 5 V fan | 2 | 80 each | With PLA brackets, roughly doubles the walking time before the servos get hot |
-| Blue threadlocker | 1 | 150 | Horn screws work loose in transport |
 
 ## At the shop
-- Take one MG996R to the hardware stall and match screws to its mounting tabs: M3 with washers, or M4.
+- The servo tabs take M3 × 6 into the printed ledges' inserts: the tab holes are about 4.3-4.6 mm and an M3 head covers them.
 - The LiPo should read about 11.1-11.5 V (storage charge).
 - Each buck should have both trim pots, voltage and current limit. Set 6.0 V and the current limit to maximum before any servo is connected.
 
