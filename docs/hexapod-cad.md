@@ -21,7 +21,7 @@ Every joint is the same module:
 
 ## Checks run on the CAD
 - **One leg** through 12 poses at the joint limits (stand, sit, 3 and 5 cm steps, folds, reach, wave, coxa ±35°): **no part touches another**.
-- **The whole robot standing and sitting:** legs against the body, the electronics and the shell clear.
+- **The whole robot in five poses:** standing, sitting, mid-stride, neighbouring legs swung 20° toward each other, and the front legs waving. In every one the legs clear the body, the electronics, the shell and each other.
 - **Neighbouring legs swinging toward each other:** clear at 12.4° each (the tripod gait) and at 20° each; they **collide at 25° each**. Firmware rule: two neighbours may close by at most 40° between them.
 - **Joint limits for the firmware:**
   - coxa ±35°;
