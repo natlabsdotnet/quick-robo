@@ -24,11 +24,12 @@ Every joint is the same module:
 - **The whole robot in seven poses:** standing, sitting, mid-stride, neighbouring legs swung 20° toward each other, the front legs waving, and every leg at each end of its coxa swing (−35° and +35°). In every one the legs clear the body, the electronics, the shell and each other.
 - **Each leg swung through 25-35° each way:** the coxa links clear the body plates by 0.5 mm.
 - **Neighbouring legs swinging toward each other:** clear at 12.4° each (the tripod gait) and at 20° each; they **first touch at 22.5° each** (re-measured 2026-12-12; this said 25° before). Firmware rule: two neighbours may close by at most 40° between them.
-  - The rule holds however the 40° is split: from 35° + 5° to 5° + 35°, the links stay at least 3 mm apart. At 45° in total they touch.
+  - At stand, the rule holds however the 40° is split: from 35° + 5° to 5° + 35°, the links stay at least 3 mm apart. At 45° in total they touch.
+  - With the knees raised or the shins folded, an auditor's sampled sweep found 32 of 768 poses inside the 40° where neighbours come within 0.5 mm. So the firmware's neighbour limit must depend on the pose, not only on the coxa angles; it comes with the limit table.
 - **Joint limits for the firmware:**
   - coxa ±35°;
   - femur −20° to +110° (0 = horizontal, + raises the knee), **but raised knees reach the shell first**: on v1 the middle legs touch it between 90° and 100° at the coxa extremes, and at 110° even straight out; the front and rear legs between 100° and 110°. Walking uses about 30-60° and the wave 95°, so nothing planned is affected, but the firmware must cap the femur by coxa angle. The exact table comes with the final shell;
-  - tibia −148° to −80° relative to the femur (−120 is the standing claw, −136 a 3 cm step, −146 a 5 cm step).
+  - tibia −148° to −80° relative to the femur (−120 is the standing claw, −136 a 3 cm step, −146 a 5 cm step), **but the full fold needs the femur up**: at −148° the shin hits its own coxa link with the femur at +10° or lower (300 mm³ of overlap at −20°), and clears from +15°. At −140° it clears at every femur angle (checked 2026-12-12).
 - **Electronics under the shell:** at least 10.8 mm of headroom everywhere.
 
 ### Fixes found by stricter checks (2026-12-11, same day)
