@@ -21,11 +21,13 @@ Every joint is the same module:
 
 ## Checks run on the CAD
 - **One leg** through 12 poses at the joint limits (stand, sit, 3 and 5 cm steps, folds, reach, wave, coxa ±35°): **no part touches another**.
-- **The whole robot in five poses:** standing, sitting, mid-stride, neighbouring legs swung 20° toward each other, and the front legs waving. In every one the legs clear the body, the electronics, the shell and each other.
-- **Neighbouring legs swinging toward each other:** clear at 12.4° each (the tripod gait) and at 20° each; they **collide at 25° each**. Firmware rule: two neighbours may close by at most 40° between them.
+- **The whole robot in seven poses:** standing, sitting, mid-stride, neighbouring legs swung 20° toward each other, the front legs waving, and every leg at each end of its coxa swing (−35° and +35°). In every one the legs clear the body, the electronics, the shell and each other.
+- **Each leg swung through 25-35° each way:** the coxa links clear the body plates by 0.5 mm.
+- **Neighbouring legs swinging toward each other:** clear at 12.4° each (the tripod gait) and at 20° each; they **first touch at 22.5° each** (re-measured 2026-12-12; this said 25° before). Firmware rule: two neighbours may close by at most 40° between them.
+  - The rule holds however the 40° is split: from 35° + 5° to 5° + 35°, the links stay at least 3 mm apart. At 45° in total they touch.
 - **Joint limits for the firmware:**
   - coxa ±35°;
-  - femur −20° to +110° (0 = horizontal, + raises the knee);
+  - femur −20° to +110° (0 = horizontal, + raises the knee), **but raised knees reach the shell first**: on v1 the middle legs touch it between 90° and 100° at the coxa extremes, and at 110° even straight out; the front and rear legs between 100° and 110°. Walking uses about 30-60° and the wave 95°, so nothing planned is affected, but the firmware must cap the femur by coxa angle. The exact table comes with the final shell;
   - tibia −148° to −80° relative to the femur (−120 is the standing claw, −136 a 3 cm step, −146 a 5 cm step).
 - **Electronics under the shell:** at least 10.8 mm of headroom everywhere.
 
@@ -40,6 +42,13 @@ A function check (each part against v1's functional features) and a whole-robot 
   - **Fix:** the eye ring's flange is now a bar across its two screws, and the eye pod is 2 mm wider in radius (58 mm), which gives the inserts 2 mm walls.
 
 The fit coupon and the leg parts did not change. The top and bottom plates, the deck, the shell and the eye ring were re-exported.
+
+### The plates' leg-swing scallops (fixed 2026-12-12)
+- **The bug:** around each coxa axis the body plates are meant to stop 20 mm out, wherever the coxa link swings. The cut that trims them was built upside down, below the plates, so it removed nothing. Past about 25° of coxa, the coxa links would have hit both plates, worst on the middle legs.
+- **Why no check caught it:** none posed the legs at the coxa extremes against the body.
+- **Fix:** the cut now lands on the plates, which lose about 8 cm³ each. The robot is 10 g lighter (831 g) and prints in ~41.5 h.
+- **New checks:** the two whole-robot poses with every leg at −35° and +35°, and a sweep of each leg through 25-35° each way. The coxa links clear the plates by 0.5 mm everywhere.
+- **If you printed the plates before this, reprint them.**
 
 The robot's look is being reworked as a few mocks on this same functional CAD.
 
