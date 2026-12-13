@@ -27,3 +27,7 @@ out/reality/*.log
 
 # CAD stays local until the founder rules on standing order 9 (no precise CAD in a public repo)
 hexapod/cad/
+
+# ...except the printable STLs: the founder published them on 2026-12-13 (hexapod/print/ only; the CAD source,
+# STEP and the rest of hexapod/cad/ stay local)
+!hexapod/print/STL/*.stl
