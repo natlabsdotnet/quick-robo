@@ -25,6 +25,7 @@ The design and its checks are in [`docs/hexapod-cad.md`](../../docs/hexapod-cad.
    - Push each one onto a servo's spline with your thumb, still on the strip.
    - Keep the tightest size that goes all the way on without rocking.
    - Size 3 → print `spline_horn_size3_x20`. Any other size → print that size's file from `horn_sizes/`.
+   - On our Bambu A1, size 3 was the best fit (2026-12-13).
 2. **`fit_coupon_x1` (optional, about 20 min).** It holds a servo frame with the self-tapped tab holes, a pin socket
    and a badge boss, in case you want to try those fits too.
 3. **One whole leg:** a coxa, a femur, a tibia, 3 horns, 3 pins and 2 badges. Assemble it and bench-test it.

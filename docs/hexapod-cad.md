@@ -205,6 +205,7 @@ The files are in [`hexapod/print/STL/`](../hexapod/print/README.md), each alread
 - Push each onto a servo's spline with your thumb, still on the strip.
 - Keep the tightest size that goes all the way on without rocking.
 - Print 20 of that size: `spline_horn_size3_x20`, or the matching file in `horn_sizes/`.
+- On our Bambu A1, size 3 was the best fit (2026-12-13), so the design's size stands.
 
 **The fit coupon** is optional now: the founder's first coupon passed its inserts and the servo's fit (2026-12-13), and he skipped the rest. The new coupon has:
 - the servo frame, with the self-tapped tab holes;
