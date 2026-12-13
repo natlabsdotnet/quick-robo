@@ -31,3 +31,4 @@ hexapod/cad/
 # ...except the printable STLs: the founder published them on 2026-12-13 (hexapod/print/ only; the CAD source,
 # STEP and the rest of hexapod/cad/ stay local)
 !hexapod/print/STL/*.stl
+!hexapod/print/STL/horn_sizes/*.stl

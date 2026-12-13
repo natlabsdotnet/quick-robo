@@ -24,20 +24,26 @@ The ₹10k hexapod: 18 × MG996R on a compact, 3D-printed body, an ESP32-S3, and
 | Perfboard 7 × 9 cm + male pin-header strips (1 × 40) | 3 + 6 | 200 | Two servo power hubs (thick V+/GND rails, signal from the PCA9685) |
 | Dupont jumpers, F-F and M-F | 1 pack each | 150 | |
 | Servo extension leads, 20 cm | 6 | 120 | For the legs whose leads fall short |
-| M3 × 6 / × 8 / × 10 screws | 73 / 85 / 25 | ~250 | Servo tabs / horns, deck, shell / pivots, plates ([hexapod-cad](hexapod-cad.md#hardware-per-robot)) |
-| M3 brass heat-set inserts, 5 mm (and 4 mm) | 105 (+ 4) | ~250 | Measure their outside diameter: the CAD's holes are 4.2 mm |
-| 25T aluminium round disc horn, 4 × M3 holes | 18 + 2 | 60-100 each | The joints are designed around it |
-| Blue threadlocker, a little grease | 1 each | 250 | Horn screws; the 18 printed pivot pins |
+| M3 × 6 / × 8 / × 10 screws | 36 + 18 / 5 / 6 | ~100 | Servo tabs (2 per servo) + horn screws / deck, shell / plates ([hexapod-cad](hexapod-cad.md#hardware-per-robot)). The founder has these already |
+| M3 brass heat-set inserts, 5 mm (and 4 mm) | 9 (+ 2) | ~50 | Body only. Measure their outside diameter: the CAD's holes are 4.2 mm |
+| Grease, a little blue threadlocker | 1 each | 250 | The 18 printed pivot pins; optionally a drop on each horn screw, which goes into the servo's metal shaft |
 | Resistor kit (4.7 kΩ, 1 kΩ, 2.2 kΩ, 3.3 kΩ needed) | 1 | 100 | Sensor pull-up, receiver signal protection |
 | Heat-shrink, zip ties, Velcro battery strap, double-sided foam tape | | 250 | |
-| **Total** | | **≈ ₹11-12k** | at ~₹300 a servo |
+| **Total** | | **≈ ₹11k** | at ~₹300 a servo |
 
 The reality-check fixes add about ₹1k over the ₹10k plan: three spares, the 20 A bucks, the sensors and the hubs. To stay nearer ₹10k, buy the servos near ₹270 and take two spares instead of three.
 
+**Printed horns and fewer screws (2026-12-13).** The founder has no 25T aluminium horns, and not many screws or inserts. So:
+- the horns are printed, with the spline built in;
+- the pins press in;
+- each servo takes 2 self-tapped screws.
+
+The robot now needs 47 screws and 11 inserts, plus 18 horn screws: v1 needed 178 screws and 106 inserts. The horns' row is gone, about ₹1.2-2k, and the total is re-added at about ₹11k (the old ₹11-12k ran low). Details: [hexapod-cad](hexapod-cad.md#the-joint-used-18-times).
+
 **Changed during the market run (2026-12-11):**
-- **No bearings and nothing M5** (not available). Each joint turns on a printed shoulder pin, clamped by an M3 × 10 into a 5 mm insert.
+- **No bearings and nothing M5** (not available). Each joint turns on a printed shoulder pin, clamped by an M3 × 10 into a 5 mm insert. Since 2026-12-13 the pin presses in instead.
 - **The founder's M3 stock** (6, 8 and 10 mm screws; 4 and 5 mm inserts; nuts) covers every joint.
-- **The 25T aluminium horns** are now part of the design.
+- **The 25T aluminium horns** became part of the design. They were replaced by printed horns on 2026-12-13.
 
 ## Strongly recommended
 
@@ -48,7 +54,7 @@ The reality-check fixes add about ₹1k over the ₹10k plan: three spares, the 
 | 40 mm 5 V fan | 2 | 80 each | With PLA brackets, roughly doubles the walking time before the servos get hot |
 
 ## At the shop
-- The servo tabs take M3 × 6 into the printed ledges' inserts: the tab holes are about 4.3-4.6 mm and an M3 head covers them.
+- The servo tabs take M3 × 6, self-tapped into the printed ledges (2026-12-13; they went into inserts before): the tab holes are about 4.3-4.6 mm and an M3 head covers them.
 - The LiPo should read about 11.1-11.5 V (storage charge).
 - Each buck should have both trim pots, voltage and current limit. Set 6.0 V and the current limit to maximum before any servo is connected.
 

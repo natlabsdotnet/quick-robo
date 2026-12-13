@@ -2,27 +2,54 @@
 
 2026-12-11. Designed after the founder's go-ahead ("yeah begin"), around his parts:
 - PLA on the Bambu A1;
-- 18 × MG996R with 25T aluminium disc horns;
-- **M3 only**: M3 × 6, 8 and 10 screws, 4 and 5 mm heat-set inserts, M3 nuts;
+- 18 × MG996R (25T spline). v1 was designed around 25T aluminium disc horns; he has none, so since 2026-12-13 the horns are printed;
+- **M3 only**: M3 × 6, 8 and 10 screws, 4 and 5 mm heat-set inserts, M3 nuts, and not many of them;
 - **no bearings and nothing M5**.
 
-**The final design is Blade (2026-12-13)**, with no screen; see [below](#the-final-design-blade-2026-12-13).
+**The final design is Blade (2026-12-13)**, with no screen; see [below](#the-final-design-blade-2026-12-13). **Its joints changed the same day** ([below](#the-joint-used-18-times)): printed horns, press-fit pins and two screws per servo. The robot now takes 47 screws and 11 inserts, plus 18 horn screws. v1 took 178 screws, 106 inserts and 18 aluminium horns.
 
 **The print files are in this repo:** [`hexapod/print/`](../hexapod/print/README.md) has every STL in its print orientation, and a print guide. The founder published them on 2026-12-13. The CAD source, STEP and the rest of `hexapod/cad/` stay local and gitignored (standing order 9).
 
 The leg is the simulation's: coxa 45 mm, femur 80 mm, tibia 140 mm, feet 115 mm from the coxa axis, body 100 mm off the floor. So the [simulation](simulation.md) and the [reality check](reality-check.md) apply to it.
 
 ## The joint (used 18 times)
-Every joint is the same module:
-- **The servo** drops into the parent link from the horn side and rests on two **tab ledges**. Four M3 × 6 screws go through its tabs into heat-set inserts.
-- **The child link is a U.** One arm is screwed to the **25T disc horn** (4 × M3 × 8, a recess centres the disc).
-- **The other arm turns on a printed shoulder pin** (Ø8 shaft, grease it). The pin goes through the arm into a counterbore in the parent, and an M3 × 10 clamps it to a 5 mm insert there.
-- **The horn locates the child along its axis**, so the pin only carries side load. Its flange keeps the arm on, with 0.3 mm of play.
+Every joint is the same module. This is the joint since 2026-12-13; v1's is at the end of this section.
+- **The servo** drops into the parent link from the horn side and rests on two **tab ledges**.
+  - Two M3 × 6 at diagonally opposite corners self-tap into 2.8 mm printed holes.
+  - The other two holes are spares: a stripped hole has a neighbour.
+- **A printed horn** (orange, 100 % infill) pushes onto the servo's 25T spline.
+  - It is a block 4.8 mm tall with two flat sides 11 mm apart and round ends (R 8.5), with the 25-tooth socket inside. The socket's roof rests on the shaft's end.
+  - Four small crush ribs on its flats take up the slack in the link's slot.
+  - It prints socket up, without supports.
+  - The spline gauge picks the socket's size for your printer (below).
+- **The child link is a U.** Its horn arm is v1's arm with a skirt underneath, and a slot through the skirt in the horn's shape, open on one side.
+  - The link slides on sideways, and the horn rides into the slot.
+  - One M3 × 6 through the arm into the servo shaft clamps the arm and the horn down onto the spline. Its head sits in a counterbore, and it reaches 3.4 mm into the shaft.
+  - The flats carry the torque.
+- **The other arm turns on a printed shoulder pin** (Ø8 shaft, grease it).
+  - The pin goes through the arm and presses 4.5 mm into a socket in the parent. Three crush ribs grip it, and it bottoms on the socket's floor, which leaves the arm 0.3 mm of play under the flange.
+  - To take it out, drive an M3 a few turns into its 2.8 mm centre hole and pull.
+  - The coxa link's socket for the femur pin prints lying down, so it has a 45° teardrop roof.
+- **The horn locates the child along its axis**, so the pin only carries side load.
 - **The servo holds only by its tabs**, with open sides: air reaches the case, which PLA needs (see the heat section of the [reality check](reality-check.md)).
-- **The pin goes in last, from outside**, so the U slips over the servo first.
+- **Why the horn is a separate part.** A spline moulded into the link would be simpler, but the link could never go on.
+  - Its pivot arm sits 1 mm under the parent's pivot plate, so the link can't lift the 4 mm it would need to drop onto the spline.
+  - The body's coxa joints are worse: the top plate's window and the one bottom plate shared by six legs leave no order that works.
+  - Sliding sideways onto a horn needs no lift.
+- **Strength:**
+  - **The printed spline** sees about 12 MPa of shear at 1.2 N·m, the servo's stall, so it has a safety factor of about 2, like the servos' own plastic horns. A hard fall could strip one; spares are cheap and quick to print.
+  - **The pin's root** is stronger than v1's: 4.5 mm in a socket instead of 1 mm in a counterbore.
+  - **The servo** needs no more than 2 screws: its tabs rest on the ledges, and at stall each screw carries about 25 N.
+- **Centring.** The horn goes onto the spline in 7.2° steps: 25 teeth, and it can face either way. The firmware trims the last ±3.6°.
+- **Mass.** The printed parts of a leg (links and badges) are 80.1 g, 1.1 g over the 79 g cap that Blade's finalizing set, plus 2.7 g of horns. But each leg loses about 30 g of metal (three aluminium horns, 16 screws and 11 inserts), so it is about 25 g lighter in all, and the robot roughly 150 g lighter.
+
+**v1's joint (2026-12-11 to 13):**
+- **Servo:** 4 × M3 × 6 through the tabs into inserts.
+- **Horn:** one arm screwed to a 25T aluminium disc horn with 4 × M3 × 8 and threadlocker.
+- **Pin:** clamped by an M3 × 10 into a 5 mm insert in a 1 mm counterbore, and fitted last.
 
 ## The final design: Blade (2026-12-13)
-The founder picked Blade out of three looks (Blade, Carapace, Mech), all built on v1's functional CAD: "lets go with blade, we won't have a screen on the top". Every joint member is v1's: the arms round the horns and pins, the ledges, holes and keep-outs.
+The founder picked Blade out of three looks (Blade, Carapace, Mech), all built on v1's functional CAD: "lets go with blade, we won't have a screen on the top". Every joint member was v1's: the arms round the horns and pins, the ledges, holes and keep-outs. Later that day the joints changed to printed horns and press-fit pins ([The joint](#the-joint-used-18-times)), and the checks below were run again on them.
 
 **What it looks like:**
 - **Legs:** faceted light-grey links.
@@ -51,14 +78,24 @@ The founder picked Blade out of three looks (Blade, Carapace, Mech), all built o
 
   The last two came from the FEA below.
 
-**Checks on the final** (2026-12-13):
+**Checks on the final** (2026-12-13, run again after the joint change):
 - **Function** (every part against v1's functional features: joint members, ledges, holes, keep-outs, the foot sphere, the deck grid under every board): **0 failures**.
+  - The joint change differs from v1 in three places on purpose: the horn arm's skirt and slot, the self-tapped tab holes and the pin sockets.
+  - Those are checked against the new joint's own geometry instead.
+  - The new horns and the skirts stay inside v1's disc-horn envelope, so nothing new can reach a parent.
+- **Assembly** (new with the joint change; the link alone before its pin and screw): **0 failures**. Each link slides onto its horn along its slot, the last 22 mm, without touching its parent, the servos, the pins or the horn:
+  - all six coxa links, the femur and the tibia, at the standing pose and the model pose;
+  - a whole leg built on the bench, sliding onto its coxa horn, on all six legs;
+  - a femur carrying its tibia.
 - **Interference:** one leg through its 12 poses and neighbouring legs, 0 overlaps. The whole robot in 8 states (stand, sit, both tripods, neighbours converging, wave, every coxa at −35° and +35°): 0 overlaps.
 - **Electronics:** at least 10.7 mm of headroom under the shell, and 2 mm clear beside every board.
 - **Legs can't meet the body sooner than on v1**, so v1's joint limits below stay safe:
   - everything a leg can reach of the shell lies inside v1's dome, with at least 0.3 mm to spare;
   - the deck lies inside v1's deck.
-- **Mass and time:** 837 g on the robot (850 g printed, 57 prints), and about 41.8 h of printing (v1 42 h).
+- **Mass and time:** 864 g on the robot (887 g printed, 78 prints), and about 43.7 h of printing (v1 42 h).
+  - Before the joint change it was 837 g (850 g printed, 57 prints) and 41.8 h.
+  - The extra 27 g is the 18 horns (16 g) and the skirts.
+  - The metal that went out weighs several times that (see [The joint](#the-joint-used-18-times)).
 - **Tibia FEA:** see [Tibia strength (FEA)](#tibia-strength-fea).
 
 ### Tibia strength (FEA)
@@ -132,10 +169,12 @@ The files are in [`hexapod/print/STL/`](../hexapod/print/README.md), each alread
 
 | Part | Qty | Print | Notes |
 |---|---|---|---|
-| **fit_coupon** | 1 | flat, no supports, ~20 min | **Print this first** (below) |
-| coxa_link | 6 | as modelled: the pivot arm on the bed; tree supports under the femur servo's cradle | 4 walls, 25 % gyroid |
-| femur_link | 6 | on its side, the flat pin face on the bed; tree supports under the bridges, the slab and the knee end | 4 walls, 25 % gyroid |
-| tibia_link | 6 | on its side, the flat pin face on the bed; tree supports under the struts' 45° faces and the spike | 3 walls, 20 % gyroid |
+| **spline_gauge** | 1 | flat, socket up, no supports, ~15 min | **Print this first** (below); 100 % infill |
+| fit_coupon | 1 | flat, no supports, ~20 min | optional (below) |
+| coxa_link | 6 | as modelled: the pivot arm on the bed; tree supports under the horn arm and the femur servo's cradle | 4 walls, 25 % gyroid |
+| femur_link | 6 | on its side, the flat pin face on the bed; tree supports under the horn arm, the bridges, the slab and the knee end | 4 walls, 25 % gyroid |
+| tibia_link | 6 | on its side, the flat pin face on the bed; tree supports under the horn arm, the struts' 45° faces and the spike | 3 walls, 20 % gyroid |
+| spline_horn (size 3, or the gauge's pick) | 18 + 2 | socket up, no supports | 100 % infill, orange |
 | pivot_pin | 18 + 2 | flange down, no supports | 100 % infill, orange |
 | joint_badge | 12 | flat, no supports | orange; two per leg |
 | top_plate | 1 | flat, its deck pillars up | 3 walls, 15 % |
@@ -144,78 +183,99 @@ The files are in [`hexapod/print/STL/`](../hexapod/print/README.md), each alread
 | fairing | 2 | standing on its bottom edge, pegs up, with a brim | |
 | shell | 1 | upside down, the table on the bed; no supports | 3 walls, 10 %, 0.2-0.28 mm layers |
 
-**Material:** PLA Basic for the legs and pins (matte PLA is more brittle); matte is fine elsewhere.
+**Clear every support out of the horn slots** under the horn arms: the horns slide in there.
 
-**Filament:** 850 g printed, before supports:
+**Material:** PLA Basic for the legs, horns and pins (matte PLA is more brittle); matte is fine elsewhere.
+
+**Filament:** 887 g printed, before supports:
 - light grey, about 0.6 kg (the legs and shell);
 - black, about 0.25 kg (the plates, deck and fairings);
-- orange, about 15 g (the pins and badges).
+- orange, about 35 g (the horns, pins and badges).
 
-**Print time:** about 42 h on the A1 at standard settings. The legs are the critical path, so print in this order:
-1. **fit_coupon** (20 min). Check every fit before committing filament.
-2. **One full leg** (coxa, femur, tibia, 3 pins and 2 badges, ~6-7 h). Build it, and run it on the bench with the servo tester.
+**Print time:** about 44 h on the A1 at standard settings. The legs are the critical path, so print in this order:
+1. **spline_gauge** (15 min), to pick the horns' size. The fit coupon is optional.
+2. **One full leg** (coxa, femur, tibia, 3 horns, 3 pins and 2 badges, ~6-7 h). Build it, and run it on the bench with the servo tester.
 3. **The other five legs** (~30 h), two or three parts per plate.
 4. **Plates, deck and fairings** (~8 h; 0.28 mm layers are fine).
 5. **Shell** (~5 h), last: the robot walks without it.
 
-## The fit coupon (print first)
-It checks every fit the 18 leg parts depend on. Set the inserts, then try:
-- **An MG996R in the ledge frame.** The case should drop in with a little room all round, and the four tab holes should line up with the inserts.
-- **A 25T disc horn in the horn arm's recess.** The four M3 × 8 should line up and thread into the horn.
-- **A pivot pin through the pivot arm's hole.** It should turn freely, without wobble.
-- **The pin's end in the pivot plate's counterbore**, clamped by an M3 × 10 into the 5 mm insert.
-- **An orange joint badge over the round boss.** It should need a firm push and stay on when shaken.
+## The spline gauge (print first) and the fit coupon
+**The spline gauge** picks the printed horns' size. A printed spline's grip depends on the printer more than any other fit here.
+- It is five horns on a strip, with dots beside each giving its size. They are sizes 1 to 5, from 0.2 mm tighter than the design to 0.2 mm looser in the socket. Size 3 is the design's.
+- Push each onto a servo's spline with your thumb, still on the strip.
+- Keep the tightest size that goes all the way on without rocking.
+- Print 20 of that size: `spline_horn_size3_x20`, or the matching file in `horn_sizes/`.
 
-If something is off, measure it and send the number; it's one parameter in the CAD:
-- tab hole pitch;
-- horn diameter and hole circle;
-- insert outside diameter;
-- pin clearance;
-- the badge's fit.
+**The fit coupon** is optional now: the founder's first coupon passed its inserts and the servo's fit (2026-12-13), and he skipped the rest. The new coupon has:
+- the servo frame, with the self-tapped tab holes;
+- the pivot arm and a pin pressed into its ribbed socket;
+- the badge boss.
 
-**Measure your inserts' outside diameter before printing the rest.** The holes are 4.2 mm, for inserts of 4.6-5 mm.
+The 25T disc horn's recess is gone with the metal horns.
+
+**Inserts:** only the body takes them now (11). Measure their outside diameter before printing the plates: the holes are 4.2 mm, for inserts of 4.6-5 mm.
 
 ## Hardware per robot
 
 | Item | Qty | Where |
 |---|---|---|
-| M3 heat-set inserts, 5 mm | 72 + 18 + 6 + 6 | servo tab ledges; pivots; plate pillars; deck pillars |
-| M3 heat-set inserts, 4 mm | 4 | shell screws, set sideways into the deck's blocks |
-| M3 × 6 | 72 | servo tabs |
-| M3 × 8 | 72 + 6 + 4 | horns; deck onto its pillars (heads in 0.7 mm counterbores); shell |
-| M3 × 10 | 18 + 6 | pivots; top plate onto the body pillars |
-| 25T aluminium disc horns | 18 | one per joint |
-| Grease | a little | on each pivot pin |
+| M3 heat-set inserts, 5 mm | 6 + 3 | plate pillars; three of the six deck pillars |
+| M3 heat-set inserts, 4 mm | 2 | shell screws, set sideways into two of the deck's four blocks |
+| M3 × 6 | 36 + 18 | servo tabs, 2 per servo, self-tapped; one horn screw per joint (the servo's own works if it's M3 × 6) |
+| M3 × 8 | 3 + 2 | the deck onto three of its pillars, (30, 0) and (−16, ±30), heads in 0.7 mm counterbores; the shell, at 45° and 225° |
+| M3 × 10 | 6 | top plate onto the body pillars |
+| Grease | a little | on each pivot pin's shaft |
 | Velcro strap | 2 | the battery, under the bottom plate |
 | Zip ties | ~30 | electronics on the deck grid, cables along the legs |
 
+**Total: 47 screws and 11 inserts, plus the 18 horn screws.** v1 took 178 screws, 106 inserts and 18 aluminium horns. No threadlocker is needed: the horn screws go into the servos' metal shafts, so a drop is optional.
+
 ## Assembly order
-1. **Set the inserts** with a soldering iron (about 220 °C for PLA), straight and flush.
+Every joint goes together the same way: servo in, centre it, horn on, link slides on, pin pressed in, horn screw. The CAD checks that each link slides on at the standing pose, and that a finished leg slides onto its coxa horn as one piece (above).
+
+1. **Set the 11 inserts** with a soldering iron (about 220 °C for PLA), straight and flush:
+   - 6 in the bottom plate's pillars;
+   - 3 in the top plate's deck pillars: the one at (30, 0) and the two at (−16, ±30);
+   - 2 sideways in the deck's blocks at 45° and 225°.
 2. **Centre all 18 servos** with the servo tester (1500 µs) before fitting any horn. Screen them while you're at it ([bench tests](reality-check.md#bench-tests-what-no-simulation-can-settle)).
-3. **Legs.**
-   - Femur and tibia servos go into their cradles: drop each in from the horn side, then 4 × M3 × 6.
-   - Fit each horn at the standing pose: femur up 30°, tibia hanging straight down.
-   - Fit each U-link: horn arm onto the horn (4 × M3 × 8, threadlocker), then the pivot pin through the far arm, then the M3 × 10.
+3. **Legs, on the bench.**
+   - The femur servo goes into the coxa link's cradle, and the tibia servo into the femur link's. Drop each in from the horn side, then drive 2 × M3 × 6 through diagonally opposite tab holes. They cut their own thread, so stop when snug.
+   - **Horns at the standing pose:** femur up 30°, tibia hanging straight down.
+     - Hold the link in that pose beside its servo, and push the horn onto the spline all the way, its flat sides lined up with the link's slot.
+     - The flats can only point in 7.2° steps, so take the closest. The firmware trims the rest.
+   - **The femur link** (with its tibia servo already in it) comes down onto its horn from its top side, along its slot.
+   - **The tibia** slides along its own length toward the knee, onto its horn.
+   - **Each pin:**
+     - grease its shaft;
+     - push it through the link's pivot arm (the arm opposite the horn);
+     - press it into the parent's socket until it bottoms. A small clamp helps.
+   - **Horn screw:** an M3 × 6 through the horn arm into the servo shaft.
    - Press an orange badge over the round boss on each femur's and tibia's horn face. The horn screws stay reachable through it.
 4. **Body.**
-   - Coxa servos into the top plate's windows (4 × M3 × 6 each).
+   - Coxa servos into the top plate's windows (2 × M3 × 6 each).
    - Top plate onto the bottom plate's pillars (6 × M3 × 10 from above).
-   - Each coxa link: horn arm to the coxa horn, pivot pin through the bottom arm into the bottom plate's insert.
+   - Coxa horns on, with each slot's direction pointing straight out from the body (coxa 0).
+   - **Each finished leg** slides in along its coxa link's length, from outside, onto its coxa horn.
+   - Its pin goes up from below, through the coxa link's bottom arm into the bottom plate's socket.
+   - Then its horn screw goes in from above, before the deck goes on.
 5. **Battery** strapped under the bottom plate.
 6. **Electronics** on the deck:
    - the bucks on edge in the middle;
    - the PCA9685s on the left and right;
    - the ESP32-S3 at the left side, the receiver at the right, the MP1584 beside the receiver.
    - Stand a fairing on the top plate between the front legs, and one between the rear legs, their tabs inward.
-   - Then lower the deck onto the top plate's pillars, so each fairing's two pegs go up into the deck's grid holes at (±70, ±10). Fix it with 6 × M3 × 8.
+   - Then lower the deck onto the top plate's pillars, so each fairing's two pegs go up into the deck's grid holes at (±70, ±10). Fix it with 3 × M3 × 8 at (30, 0) and (−16, ±30). The other three holes are spares.
    - The deck traps the fairings: no screw or glue. They come out when the deck lifts off.
-7. **Shell** over the deck: 4 radial M3 × 8 through the skirt into the deck's blocks.
+7. **Shell** over the deck: 2 radial M3 × 8 through the skirt into the deck's blocks at 45° and 225°. Its foot locates it all round.
+
+**Taking a joint apart:** take out the horn screw, then the pin (drive an M3 a few turns into its centre hole and pull), and slide the link back off its horn.
 
 ## Firmware numbers
 - **IK:** coxa 45, femur 80, tibia 140 (mm).
 - **Leg plane:** the femur axis sits 15 mm below the coxa horn face. The foot lies on the plane through the coxa axis.
 - **Mounts** (body frame, mm, outward angle): LF (60, 45, 45°), LM (0, 65, 90°), LR (−60, 45, 135°), and the mirror images.
 - **Standing pose:** femur +30°, tibia −119.7°.
+- **Horn trims:** the printed horns go on in 7.2° steps, so each joint's centre needs a trim of up to ±3.6°, measured once per joint after assembly.
 - **All six legs are identical parts**, so servo directions are the same on every leg. The right side's coxa angles mirror in software.
 - Respect the joint limits above and the 40° neighbour rule.
 
