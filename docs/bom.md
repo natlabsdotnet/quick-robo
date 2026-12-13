@@ -6,15 +6,17 @@ The ₹10k hexapod: 18 × MG996R on a compact, 3D-printed body, an ESP32-S3, and
 
 ## Must buy
 
+**No display (2026-12-13).** The founder dropped the GC9A01 round display ("we won't have a screen"), so the shell has no eye and the row is gone (−₹400).
+
+
 | Item | Qty | ~₹ | Why / check |
 |---|---|---|---|
 | MG996R servo, 180°, metal gear, all from one batch | 21 (18 + 3 spares) | 270-450 each | Screen them all and keep the best 18 ([bench tests](reality-check.md#bench-tests-what-no-simulation-can-settle)) |
 | PCA9685 16-channel servo driver board | 2 | 250 each | One per side; signal only, servo power bypasses its terminal |
 | "300 W 20 A" DC-DC step-down buck (CC/CV) | 2 | 350-500 each | One per side at 6.0 V. An XL4016 collapses near 9 A; the hexapod peaks at 13-15 A per side |
-| MP1584 mini buck, 5 V | 2 (1 spare) | 60 each | ESP32-S3, PCA9685 logic, receiver, display, sensors |
+| MP1584 mini buck, 5 V | 2 (1 spare) | 60 each | ESP32-S3, PCA9685 logic, receiver, sensors |
 | 3S LiPo 2200 mAh, 25-30C, XT60 | 1 (2 better) | 1,500 each | About an hour per pack if the robot sits between demos |
 | DS18B20 temperature sensor (TO-92) | 3 | 70 each | On the middle femur servos: the firmware sits the robot down at 50 °C (PLA brackets) |
-| GC9A01 1.28" round TFT, 240 × 240 | 1 | 400 | Rocky's face |
 | XT60 connector pairs | 3 | 50 each | |
 | Inline blade-fuse holder + 25 A blade fuses | 1 + 3 | 100 | Main fuse at the battery |
 | Silicone wire: 14 AWG red + black (1 m each), 18 AWG red + black (2 m each) | | 250 | 14 AWG battery → bucks; 18 AWG servo buses |
@@ -22,8 +24,8 @@ The ₹10k hexapod: 18 × MG996R on a compact, 3D-printed body, an ESP32-S3, and
 | Perfboard 7 × 9 cm + male pin-header strips (1 × 40) | 3 + 6 | 200 | Two servo power hubs (thick V+/GND rails, signal from the PCA9685) |
 | Dupont jumpers, F-F and M-F | 1 pack each | 150 | |
 | Servo extension leads, 20 cm | 6 | 120 | For the legs whose leads fall short |
-| M3 × 6 / × 8 / × 10 screws | 75 / 85 / 25 | ~250 | Servo tabs / horns, deck, shell / pivots, plates ([hexapod-cad](hexapod-cad.md#hardware-per-robot)) |
-| M3 brass heat-set inserts, 5 mm (and 4 mm) | 105 (+ 6) | ~250 | Measure their outside diameter: the CAD's holes are 4.2 mm |
+| M3 × 6 / × 8 / × 10 screws | 73 / 85 / 25 | ~250 | Servo tabs / horns, deck, shell / pivots, plates ([hexapod-cad](hexapod-cad.md#hardware-per-robot)) |
+| M3 brass heat-set inserts, 5 mm (and 4 mm) | 105 (+ 4) | ~250 | Measure their outside diameter: the CAD's holes are 4.2 mm |
 | 25T aluminium round disc horn, 4 × M3 holes | 18 + 2 | 60-100 each | The joints are designed around it |
 | Blue threadlocker, a little grease | 1 each | 250 | Horn screws; the 18 printed pivot pins |
 | Resistor kit (4.7 kΩ, 1 kΩ, 2.2 kΩ, 3.3 kΩ needed) | 1 | 100 | Sensor pull-up, receiver signal protection |

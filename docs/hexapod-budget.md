@@ -39,7 +39,7 @@ The MG996R only works on a hexapod **designed for it** ([sizing](servos.md#can-i
 | 695ZZ bearings (one opposite each servo horn) | 18 | ~400 |
 | XT60 pair, switch, blade fuse + holder, silicone wire, 2 × 1000 µF caps, servo extension leads | | ~450 |
 | M3/M5 screws, M3 heat-set inserts | | ~450 |
-| GC9A01 1.28" round display: Rocky's face | 1 | ~400 |
+| ~~GC9A01 1.28" round display: Rocky's face~~ dropped 2026-12-13: no screen | ~~1~~ | ~~400~~ |
 | **Total** | | **≈ ₹10,000** |
 
 Assumptions and cuts:
@@ -53,7 +53,7 @@ Assumptions and cuts:
 ## ESP32-S3 notes
 - **Gamepads:** the S3 has no Bluetooth Classic, so PS4, PS5 and Switch Pro pads can't pair. The founder's RC transmitter (below) avoids this; a phone joystick served by the S3 over Wi-Fi stays as a free backup.
 - Servos run through the two PCA9685 boards on I²C at **50 Hz** (safest for MG996R clones).
-- **The face:** GC9A01 on SPI with TFT_eSPI or LovyanGFX. If the S3 board has PSRAM, a full-frame buffer makes the eyes smooth.
+- ~~**The face:** GC9A01 on SPI with TFT_eSPI or LovyanGFX.~~ Dropped 2026-12-13: Rocky has no screen.
 - If the S3 board has a camera (an S3-CAM or XIAO Sense), "What do you see?" costs nothing extra.
 
 ## Controller: the founder's FlySky FS-CT6B
