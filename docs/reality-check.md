@@ -221,7 +221,9 @@ The heat numbers rest on estimated cooling, because nobody publishes thermal dat
    - Measure the FS-R6B's output high level: it must stay under 3.6 V for the ESP32-S3.
    - Switch the transmitter off: do the outputs hold, stop, or jump to failsafe?
    - Set the failsafe so that losing the link makes the robot sit.
-5. **Power.** Load the buck at 6 V with 8-10 A for 5 minutes (stalled servos, or a power resistor); watch the voltage and the heatsink temperature.
+5. **Power.** Load the buck at 6 V with 8-10 A for 5 minutes; watch the voltage and the heatsink temperature.
+   - The load: three 12 V 55 W car headlight bulbs in parallel (about 9 A at 6 V; they get very hot), or a resistor of about 0.7 Ω rated 60 W or more, on a heatsink.
+   - Never stalled servos: at about 15 W each, they burn out within minutes.
 6. **PCA9685 clock.** Measure the 50 Hz frame with an ESP32 capture pin and set `setOscillatorFrequency` for each board.
 
 On the robot:
