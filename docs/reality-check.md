@@ -207,6 +207,8 @@ Ranked by value for the event:
 
 The heat numbers rest on estimated cooling, because nobody publishes thermal data for the MG996R. Run these on day 1, when the servos arrive, before printing the legs. You need a multimeter (or a USB/inline power meter on the 6 V line), a luggage or kitchen scale, a stopwatch, and ideally a cheap IR thermometer.
 
+The bench sketch [`firmware/bench/bench.ino`](../firmware/bench/bench.ino) (ESP32-S3 and one PCA9685) runs tests 1, 2, 3 and 6 from the serial monitor; its header gives the wiring.
+
 1. **Heat, the decisive test (15 min).**
    - Setup: clamp one MG996R and hang 0.25 kg on a 10 cm arm (about 2.5 kg·cm, a standing femur's load).
    - Record: the 6 V current and the case temperature, every minute.
