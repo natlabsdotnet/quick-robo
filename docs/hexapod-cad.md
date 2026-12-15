@@ -81,7 +81,7 @@ The founder picked Blade out of three looks (Blade, Carapace, Mech), all built o
 
   The last two came from the FEA below.
 
-**Checks on the final** (2026-12-13, run again after the joint change, after the print changes of 2026-12-15 and after the coxa's flat side the same day):
+**Checks on the final** (2026-12-13, run again after the joint change and after the print changes of 2026-12-15):
 - **Function** (every part against v1's functional features: joint members, ledges, holes, keep-outs, the foot sphere, the deck grid under every board): **0 failures**.
   - The joint change differs from v1 in three places on purpose: the horn arm's skirt and slot, the self-tapped tab holes and the pin sockets.
   - Those are checked against the new joint's own geometry instead.
@@ -95,8 +95,8 @@ The founder picked Blade out of three looks (Blade, Carapace, Mech), all built o
 - **Legs can't meet the body sooner than on v1**, so v1's joint limits below stay safe:
   - everything a leg can reach of the shell lies inside v1's dome, with at least 0.3 mm to spare;
   - the deck lies inside v1's deck.
-- **Mass and time:** 867 g on the robot (890 g printed, 78 prints), and about 43.8 h of printing (v1 42 h). This is the model estimate, which counts no supports, so it can't show what the print changes of 2026-12-15 saved ([below](#printing-the-legs-with-almost-no-supports-2026-12-15)).
-  - The print changes added 3 g (864 g on the robot, 887 g printed and 43.7 h before them).
+- **Mass and time:** 868 g on the robot (890 g printed, 78 prints), and about 43.9 h of printing (v1 42 h). This is the model estimate, which counts no supports, so it can't show what the print changes of 2026-12-15 saved ([below](#printing-the-legs-with-almost-no-supports-2026-12-15)).
+  - The print changes added 4 g (864 g on the robot, 887 g printed and 43.7 h before them).
   - Before the joint change it was 837 g (850 g printed, 57 prints) and 41.8 h.
   - The extra 27 g is the 18 horns (16 g) and the skirts.
   - The metal that went out weighs several times that (see [The joint](#the-joint-used-18-times)).
@@ -150,10 +150,7 @@ The founder asked for the least support and less filament, mostly in the legs, k
 - **Coxa: a few supports, from the build plate only.** It prints upside down, the horn arm's top face on the bed.
   - The horn arm, its skirt and slot, and the web grow off the bed. The cradle's column and short ledge come down to the bed with them, and the femur pin's socket gets its teardrop.
   - The horn screw's counterbore opens on the bed, so the print file adds a one-layer skin over the screw hole at its floor. The floor then prints as a bridge, and the screw pokes through the skin.
-  - The pivot arm, the lower tab ledge and the slab still need tree supports (3.6 g). One piece can't do without them: the yoke and the cradle are clevises on crossed axes.
-  - **One flat side** (later on 2026-12-15, the founder's ask). The web's side face, the column and the tab ledges share one plane, and both arms now end flush with it. Before, they stood 4.15 and 2.15 mm proud of it as two faceted knuckles, because v1's arms (24 and 20 mm wide) were already wider than the web on that side.
-    - The arms keep their width, so each leans a little toward the femur's pin side. The weakest straight cut across either arm is now 25.5 and 21.8 mm, against 25.3 and 21.5 before (v1: 24 and 20).
-    - Each arm's edge meets the web where the web's corner facet starts, so the facet runs on unbroken. Above the column, the web's other corner on that face is square now, where its facet left a small notch.
+  - The pivot arm, the lower tab ledge and the slab still need tree supports (3.4 g). One piece can't do without them: the yoke and the cradle are clevises on crossed axes.
 
 **Strength:**
 - Every link keeps at least v1's sections along its length (area and both second moments).
@@ -163,20 +160,19 @@ The founder asked for the least support and less filament, mostly in the legs, k
   - The FEA table above therefore still holds: its peaks are in the fork, and the beam is at least as stiff.
   - One local cost: from x 67 to 71, the beam's own bending stress at the ridge is up to 9 % higher than at the octagon's flat face, because a V's apex sits further out. It stays under half the part's peak.
 
-**Checks:** all passed again: function, assembly (the tibia along its 45° slot), one leg in 12 poses, neighbouring legs and the whole robot in 8 states. They passed again after the coxa's flat side (every coxa at −35° and +35° too).
+**Checks:** all passed again: function, assembly (the tibia along its 45° slot), one leg in 12 poses, neighbouring legs and the whole robot in 8 states.
 
 **Filament and time** (Bambu Studio, A1, 0.20 mm Standard, PLA Basic, the print guide's walls and infill, bridges not supported):
 
 | Link | Third push, tree supports | Now |
 |---|---|---|
-| coxa | 26.5 g (3.8 g of it support), 68 min | 26.6 g (3.6 g of it support, from the plate), 67 min |
+| coxa | 26.5 g (3.8 g of it support), 68 min | 26.3 g (3.4 g of it support, from the plate), 66 min |
 | femur | 41.4 g (6.9 g), 109 min | 36.8 g, no supports, 69 min |
 | tibia | 28.7 g (5.6 g), 84 min | 25.4 g, no supports, 53 min |
-| **a leg** | **96.6 g, 4.4 h** | **88.7 g, 3.2 h** |
+| **a leg** | **96.6 g, 4.4 h** | **88.4 g, 3.1 h** |
 
-- Six legs use about 48 g less filament and print 7.2 h faster. On Bambu's default settings, which support every bridge, the third push's links took 102.3 g and 4.8 h a leg.
-  - The coxa's flat side added 0.2 g of support and a minute (26.3 g and 66 min before): the slicer routes its trees differently, though the area that needs support is 1 % smaller.
-- **The links themselves got heavier:** sliced without supports, a leg's three links weigh 85.1 g, against 80.3 g. The keels, roofs, slab and the tibia's ridge replace the supports. The model estimate below gives the robot 867 g (864 g before).
+- Six legs use about 49 g less filament and print 7.3 h faster. On Bambu's default settings, which support every bridge, the third push's links took 102.3 g and 4.8 h a leg.
+- **The links themselves got heavier:** sliced without supports, a leg's three links weigh 85.1 g, against 80.3 g. The keels, roofs, slab and the tibia's ridge replace the supports. The model estimate below gives the robot 868 g (864 g before).
 
 **Not done; the founder's call:**
 - **3 walls instead of 4** on the coxa and femur: 7.4 g and 4 min less a leg (44 g a robot), but their walls would be thinner than v1's.
@@ -240,7 +236,7 @@ The files are in [`hexapod/print/STL/`](../hexapod/print/README.md), each alread
 
 **Material:** PLA Basic for the legs, horns and pins (matte PLA is more brittle); matte is fine elsewhere.
 
-**Filament:** 890 g printed by the model estimate, before supports. Sliced, a leg's links take 89 g with the coxa's supports ([above](#printing-the-legs-with-almost-no-supports-2026-12-15)). By colour:
+**Filament:** 890 g printed by the model estimate, before supports. Sliced, a leg's links take 88 g with the coxa's supports ([above](#printing-the-legs-with-almost-no-supports-2026-12-15)). By colour:
 - light grey, about 0.6 kg (the legs and shell);
 - black, about 0.25 kg (the plates, deck and fairings);
 - orange, about 35 g (the horns, pins and badges).
