@@ -37,6 +37,9 @@ With the servo centred (1500 µs), these angles put the joint at the standing po
 - **Clean the prints.**
   - Take the coxa link's supports off, and scrape smooth the face of its lower tab ledge that faces the servo.
   - Clear any strings out of the horns' sockets.
+- **Measure one servo first,** with calipers: from the underside of its mounting tabs to the end of the spline.
+  - The design assumes 16.3 mm and works from 16.0 to 17.3.
+  - Below 16.0, each link's back arm rubs the pin's flange; above 17.3, it rubs the plate behind the servo. The horns would then need a different depth, so measure before building.
 - **Name the servos** with tape, for the leg's place. The first leg can be any of the six; LF here, so its hip servo is LF.f and its knee servo LF.t.
 - **Calibrate the two servos now, a minute each** ([calibration §3](calibration.md#3-each-servo-on-the-bench-about-a-minute-each)).
   - The protractor goes over the bare spline, so this has to happen before the horns go on.
@@ -157,6 +160,7 @@ The same as the hip:
 | The pin is loose in its socket | One turn of tape round its end. Never glue it: it has to come out to take the joint apart. |
 | A tab screw spins without biting | Use the other pair of holes. |
 | A joint feels stiff | Is the pin bottomed? Grease it, and check that nothing rubs. |
+| The back arm rubs the pin's flange or the plate behind the servo | The spline's height is out of range: measure it ([before you start](#before-you-start)). |
 
 ## Later: onto the body
 ![Later](img/assembly/11-on-body.png)
