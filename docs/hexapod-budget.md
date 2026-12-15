@@ -32,8 +32,8 @@ The MG996R only works on a hexapod **designed for it** ([sizing](servos.md#can-i
 | Item | Qty | ~₹ |
 |---|---|---|
 | MG996R | 18 + 1 spare | 5,700 |
-| PCA9685 16-channel servo board ([Robocraze](https://robocraze.com/products/pca9685-16-channel-12-bit-servo-motor-driver) ~₹228) | 2 (one per side) | 460 |
-| XL4016 8 A buck, set to 6.0 V ([Robozar](https://www.robozar.com/public/products/xh-m404-xl4016-dc-dc-converter-with-display) ~₹260) | 2 (one per side) | 600 |
+| PCA9685 16-channel servo board ([Robocraze](https://robocraze.com/products/pca9685-16-channel-12-bit-servo-motor-driver) ~₹228) | 2 (front and rear) | 460 |
+| XL4016 8 A buck, set to 6.0 V ([Robozar](https://www.robozar.com/public/products/xh-m404-xl4016-dc-dc-converter-with-display) ~₹260) | 2 (one per servo board) | 600 |
 | Mini 5 V buck (MP1584) for the ESP32-S3 and logic | 1 | 60 |
 | 3S 2200 mAh LiPo, XT60 | 1 | ~1,500 |
 | 695ZZ bearings (one opposite each servo horn) | 18 | ~400 |

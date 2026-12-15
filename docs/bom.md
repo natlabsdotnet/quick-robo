@@ -12,8 +12,8 @@ The ₹10k hexapod: 18 × MG996R on a compact, 3D-printed body, an ESP32-S3, and
 | Item | Qty | ~₹ | Why / check |
 |---|---|---|---|
 | MG996R servo, 180°, metal gear, all from one batch | 21 (18 + 3 spares) | 270-450 each | Screen them all and keep the best 18 ([bench tests](reality-check.md#bench-tests-what-no-simulation-can-settle)) |
-| PCA9685 16-channel servo driver board | 2 | 250 each | One per side; signal only, servo power bypasses its terminal |
-| "300 W 20 A" DC-DC step-down buck (CC/CV) | 2 | 350-500 each | One per side at 6.0 V. An XL4016 collapses near 9 A; the hexapod peaks at 13-15 A per side |
+| PCA9685 16-channel servo driver board | 2 | 250 each | One at the front, one at the rear (9 servos each); signal only, servo power bypasses its terminal |
+| "300 W 20 A" DC-DC step-down buck (CC/CV) | 2 | 350-500 each | One per servo board at 6.0 V, front and rear. An XL4016 collapses near 9 A; the hexapod peaks at 13-15 A per nine servos |
 | MP1584 mini buck, 5 V | 2 (1 spare) | 60 each | ESP32-S3, PCA9685 logic, receiver, sensors |
 | 3S LiPo 2200 mAh, 25-30C, XT60 | 1 (2 better) | 1,500 each | About an hour per pack if the robot sits between demos |
 | DS18B20 temperature sensor (TO-92) | 3 | 70 each | On the middle femur servos: the firmware sits the robot down at 50 °C (PLA brackets) |
@@ -27,7 +27,7 @@ The ₹10k hexapod: 18 × MG996R on a compact, 3D-printed body, an ESP32-S3, and
 | M3 × 6 / × 8 / × 10 screws | 36 + 18 / 5 / 6 | ~100 | Servo tabs (2 per servo) + horn screws / deck, shell / plates ([hexapod-cad](hexapod-cad.md#hardware-per-robot)). The founder has these already |
 | M3 brass heat-set inserts, 5 mm (and 4 mm) | 9 (+ 2) | ~50 | Body only. Measure their outside diameter: the CAD's holes are 4.2 mm |
 | Grease, a little blue threadlocker | 1 each | 250 | The 18 printed pivot pins; optionally a drop on each horn screw, which goes into the servo's metal shaft |
-| Resistor kit (4.7 kΩ, 1 kΩ, 2.2 kΩ, 3.3 kΩ needed) | 1 | 100 | Sensor pull-up, receiver signal protection |
+| Resistor kit (4.7 kΩ, 1 kΩ, 2.2 kΩ, 3.3 kΩ needed) | 1 | 100 | Sensor pull-up, battery divider, receiver signal protection ([electronics](electronics.md)) |
 | Heat-shrink, zip ties, Velcro battery strap, double-sided foam tape | | 250 | |
 | **Total** | | **≈ ₹11k** | at ~₹300 a servo |
 
@@ -58,4 +58,6 @@ The robot now needs 47 screws and 11 inserts, plus 18 horn screws: v1 needed 178
 - The LiPo should read about 11.1-11.5 V (storage charge).
 - Each buck should have both trim pots, voltage and current limit. Set 6.0 V and the current limit to maximum before any servo is connected.
 
-Related: [hexapod-budget](hexapod-budget.md) · [reality check](reality-check.md) · [build](build.md)
+**Front and rear, not per side (2026-12-15).** The servo boards, bucks and hubs now pair up front and rear, as the CAD's deck places the boards: the front set drives LF, RF and LM, the rear set LR, RR and RM. Wiring: [electronics](electronics.md).
+
+Related: [hexapod-budget](hexapod-budget.md) · [reality check](reality-check.md) · [build](build.md) · [electronics](electronics.md)

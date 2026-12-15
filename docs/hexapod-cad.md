@@ -287,7 +287,7 @@ Every joint goes together the same way: servo in, centre it, horn on, link slide
    - 6 in the bottom plate's pillars;
    - 3 in the top plate's deck pillars: the one at (30, 0) and the two at (−16, ±30);
    - 2 sideways in the deck's blocks at 45° and 225°.
-2. **Centre all 18 servos** with the servo tester (1500 µs) before fitting any horn. Screen them while you're at it ([bench tests](reality-check.md#bench-tests-what-no-simulation-can-settle)).
+2. **Centre all 18 servos** at 1500 µs before fitting any horn: the firmware's `fit` command (or the servo tester). Calibrate each one on the bench first, and screen them while you're at it ([calibration](calibration.md), [bench tests](reality-check.md#bench-tests-what-no-simulation-can-settle)).
 3. **Legs, on the bench.**
    - The femur servo goes into the coxa link's cradle, and the tibia servo into the femur link's. Drop each in from the horn side, then drive 2 × M3 × 6 through diagonally opposite tab holes. They cut their own thread, so stop when snug.
    - **Horns at the standing pose:** femur up 30°, tibia hanging straight down.
@@ -309,10 +309,11 @@ Every joint goes together the same way: servo in, centre it, horn on, link slide
    - Its pin goes up from below, through the coxa link's bottom arm into the bottom plate's socket.
    - Then its horn screw goes in from above, before the deck goes on.
 5. **Battery** strapped under the bottom plate.
-6. **Electronics** on the deck:
+6. **Electronics** on the deck ([electronics](electronics.md) has the wiring):
    - the bucks on edge in the middle;
-   - the PCA9685s on the left and right;
-   - the ESP32-S3 at the left side, the receiver at the right, the MP1584 beside the receiver.
+   - the PCA9685s at the front (0x40) and the rear (0x41). Until 2026-12-15 this step said left and right, but the CAD always had them front and rear;
+   - the ESP32-S3 at the left side, the receiver at the right, the MP1584 at the right front;
+   - the two servo hubs: where is still open (the electronics guide).
    - Stand a fairing on the top plate between the front legs, and one between the rear legs, their tabs inward.
    - Then lower the deck onto the top plate's pillars, so each fairing's two pegs go up into the deck's grid holes at (±70, ±10). Fix it with 3 × M3 × 8 at (30, 0) and (−16, ±30). The other three holes are spares.
    - The deck traps the fairings: no screw or glue. They come out when the deck lifts off.

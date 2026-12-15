@@ -93,7 +93,7 @@ The MG996R gives about 11 kg·cm at 6 V on paper (clones often 8-10), with a 5 �
 ## Power
 
 - **Servo rail: 6.0 V**, from buck converters on a **3S LiPo** (the bucks need 2-3 V of headroom; 2S sags too close to 6 V). The DS32xx limit is 6.8 V; 6.0-6.4 V keeps margin.
-- **Current:** walking draws ~5-8 A (quadruped) or ~6-10 A (hexapod). A get-up or a stumble can briefly ask 15-25 A. Worst case, all servos stalled: ~30 A for the quadruped, ~40 A for the hexapod. Size the bucks for **≥ 20 A total per robot**: two ≥ 10 A modules, one per front/rear half (quadruped) or per side (hexapod).
+- **Current:** walking draws ~5-8 A (quadruped) or ~6-10 A (hexapod). A get-up or a stumble can briefly ask 15-25 A. Worst case, all servos stalled: ~30 A for the quadruped, ~40 A for the hexapod. Size the bucks for **≥ 20 A total per robot**: two ≥ 10 A modules, one per front/rear half (quadruped) or per servo board (hexapod: front and rear, since 2026-12-15).
 - **Wiring:** a main switch and a 30-40 A blade fuse at the pack. 16 AWG from the bucks to a servo power bus; never route servo current through the PCA9685 board's traces. A 1000-2200 µF low-ESR capacitor on each rail.
 - **Logic** (ESP32, PCA9685 logic, IMU, display) on its own 5 V 3 A buck with a common ground, so a servo stall can't brown out the controller.
 - **Power-up:** start the PWM first, then switch the servo rail on. Rate-limit every move, so no command makes all servos jump at once (the reel's hexapod set a servo board on fire that way).

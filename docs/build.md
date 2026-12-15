@@ -106,7 +106,7 @@ Joint targets go through limits and a rate limiter before reaching the PCA9685, 
 
 ### Electronics
 - One ESP32-WROOM-32 runs IK, gait, gamepad and the face: core 1 runs the gait loop at 50-100 Hz, core 0 draws the face. Fallback: a second small ESP32 just for the face if timing suffers.
-- Two PCA9685 boards (addresses 0x40 and 0x41), one per side, 9 servos each.
+- Two PCA9685 boards (addresses 0x40 and 0x41), 9 servos each. They were one per side; since 2026-12-15 they are front and rear, as the CAD places them ([electronics](electronics.md)).
 - GC9A01 1.28" 240 × 240 on SPI with TFT_eSPI.
 - Optional ESP32-S3 camera board that sends a frame to the laptop on request.
 
