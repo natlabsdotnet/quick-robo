@@ -20,6 +20,7 @@ Quick robots from NatLabs: small machines on hobby servos, built in days, not mo
 - [Hexapod on ₹10k](docs/hexapod-budget.md): the hexapod's budget build: servos, budget, ESP32-S3 and controller notes.
 - [Hexapod BOM](docs/bom.md): the shopping list, with the reality-check changes.
 - [Hexapod CAD](docs/hexapod-cad.md): the Blade body: the joint, print settings, hardware, assembly order.
+- [Building a leg](docs/assembly.md): step by step in pictures: the servos in, the horns on at their angles, the links, pins and screws, a bench test.
 - [Electronics](docs/electronics.md): Rocky's power and signal wiring, the servo hubs, and the bring-up order.
 - [Calibration](docs/calibration.md): flashing, the boards' clocks, each servo, the receiver, trims, the first stand.
 

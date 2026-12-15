@@ -87,12 +87,19 @@ The design and its checks are in [`docs/hexapod-cad.md`](../../docs/hexapod-cad.
 - **Layers.** 0.2 mm everywhere unless the table says otherwise.
 
 ## How a joint goes together
+**Step by step in pictures: [`docs/assembly.md`](../../docs/assembly.md).**
+
 1. **Servo in:** drop it into its frame and drive two M3 × 6 through diagonally opposite tab holes. They cut their own
    thread in the printed holes, so stop when snug. The other two holes are spares.
 2. **Centre the servo** with the servo tester (1500 µs). The links go on at the standing pose: coxa straight out,
    femur up 30°, tibia hanging straight down.
-3. **Horn on:** hold the link at its standing pose beside the servo, and push the horn onto the spline with its flat
-   sides lined up with the link's slot. Push it all the way down.
+3. **Horn on:** push the horn onto the spline at the standing pose, all the way down. Looking at the horn, its flats
+   sit at an angle from the servo's length:
+   - hip: 30° clockwise;
+   - knee: 15° clockwise;
+   - coxa: along it.
+
+   That is the same as holding the link at its standing pose beside the servo and lining the flats up with its slot.
    - It goes on in 7.2° steps (25 teeth, and the horn can face either way), so pick the closest.
    - The firmware trims the last few degrees.
 4. **Slide the link on** along its slot. The coxa slides in along its own length from outside, and the femur comes

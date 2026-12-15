@@ -291,8 +291,10 @@ Every joint goes together the same way: servo in, centre it, horn on, link slide
 3. **Legs, on the bench.**
    - The femur servo goes into the coxa link's cradle, and the tibia servo into the femur link's. Drop each in from the horn side, then drive 2 × M3 × 6 through diagonally opposite tab holes. They cut their own thread, so stop when snug.
    - **Horns at the standing pose:** femur up 30°, tibia hanging straight down.
-     - Hold the link in that pose beside its servo, and push the horn onto the spline all the way, its flat sides lined up with the link's slot.
+     - Looking at the horn, its flats sit 30° clockwise from the servo's length at the hip, and 15° clockwise at the knee (worked out from the CAD on 2026-12-15). Push it onto the spline all the way.
+     - That is the same as holding the link in that pose beside its servo and lining the flats up with its slot.
      - The flats can only point in 7.2° steps, so take the closest. The firmware trims the rest.
+     - Step by step in pictures: [building a leg](assembly.md).
    - **The femur link** (with its tibia servo already in it) comes down onto its horn from its top side, along its slot.
    - **The tibia** comes in from below and toward the body's side, and slides up and outward at 45° along its slot onto its horn. A third-push tibia slides along its own length toward the knee.
    - **Each pin:**
@@ -304,7 +306,7 @@ Every joint goes together the same way: servo in, centre it, horn on, link slide
 4. **Body.**
    - Coxa servos into the top plate's windows (2 × M3 × 6 each).
    - Top plate onto the bottom plate's pillars (6 × M3 × 10 from above).
-   - Coxa horns on, with each slot's direction pointing straight out from the body (coxa 0).
+   - Coxa horns on, with each slot's direction pointing straight out from the body (coxa 0): the flats along the servo's length.
    - **Each finished leg** slides in along its coxa link's length, from outside, onto its coxa horn.
    - Its pin goes up from below, through the coxa link's bottom arm into the bottom plate's socket.
    - Then its horn screw goes in from above, before the deck goes on.

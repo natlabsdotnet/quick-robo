@@ -66,6 +66,8 @@ This replaces the servo tester in [the assembly order](hexapod-cad.md#assembly-o
    - the coxa straight out;
    - the femur up 30°;
    - the tibia straight down.
+
+   Looking at the horn, its flats sit 30° clockwise from the servo's length at the hip, 15° at the knee, and along it at the coxa. The pictures are in [building a leg](assembly.md).
 3. Type `fit off` when done.
 
 ## 5. The receiver (10 minutes)
